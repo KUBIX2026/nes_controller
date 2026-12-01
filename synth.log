@@ -1,26 +1,10 @@
 
  /----------------------------------------------------------------------------\
- |                                                                            |
  |  yosys -- Yosys Open SYnthesis Suite                                       |
- |                                                                            |
- |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
- |                                                                            |
- |  Permission to use, copy, modify, and/or distribute this software for any  |
- |  purpose with or without fee is hereby granted, provided that the above    |
- |  copyright notice and this permission notice appear in all copies.         |
- |                                                                            |
- |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
- |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
- |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
- |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
- |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
- |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
- |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
- |                                                                            |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
  \----------------------------------------------------------------------------/
-
- Yosys 0.33 (git sha1 2584903a060)
-
+ Yosys 0.71+34 (git sha1 e419c4eef, Release, Clang /usr/bin/clang++ 21.1.8)
 
 -- Parsing `src/nes_timer.v' using frontend ` -vlog2k' --
 
@@ -50,19 +34,26 @@ Parsing Verilog input from `src/nes_fsm.v' to AST representation.
 Storing AST representation for module `$abstract\nes_fsm'.
 Successfully finished Verilog frontend.
 
+-- Parsing `src/nes_notify.v' using frontend ` -vlog2k' --
+
+5. Executing Verilog-2005 frontend: src/nes_notify.v
+Parsing Verilog input from `src/nes_notify.v' to AST representation.
+Storing AST representation for module `$abstract\nes_notify'.
+Successfully finished Verilog frontend.
+
 -- Parsing `src/nes_driver.v' using frontend ` -vlog2k' --
 
-5. Executing Verilog-2005 frontend: src/nes_driver.v
+6. Executing Verilog-2005 frontend: src/nes_driver.v
 Parsing Verilog input from `src/nes_driver.v' to AST representation.
 Storing AST representation for module `$abstract\nes_driver'.
 Successfully finished Verilog frontend.
 
 -- Running command `synth_gowin -top nes_driver; delete t:$scopeinfo; write_json nes_driver.json' --
 
-6. Executing SYNTH_GOWIN pass.
+7. Executing SYNTH_GOWIN pass.
 
-6.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/cells_sim.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/cells_sim.v' to AST representation.
+7.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v' to AST representation.
 Generating RTLIL representation for module `\LUT1'.
 Generating RTLIL representation for module `\LUT2'.
 Generating RTLIL representation for module `\LUT3'.
@@ -96,6 +87,18 @@ Generating RTLIL representation for module `\DFFNP'.
 Generating RTLIL representation for module `\DFFNPE'.
 Generating RTLIL representation for module `\DFFNC'.
 Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\DL'.
+Generating RTLIL representation for module `\DLN'.
+Generating RTLIL representation for module `\DLE'.
+Generating RTLIL representation for module `\DLNE'.
+Generating RTLIL representation for module `\DLC'.
+Generating RTLIL representation for module `\DLCE'.
+Generating RTLIL representation for module `\DLNC'.
+Generating RTLIL representation for module `\DLNCE'.
+Generating RTLIL representation for module `\DLP'.
+Generating RTLIL representation for module `\DLPE'.
+Generating RTLIL representation for module `\DLNP'.
+Generating RTLIL representation for module `\DLNPE'.
 Generating RTLIL representation for module `\VCC'.
 Generating RTLIL representation for module `\GND'.
 Generating RTLIL representation for module `\IBUF'.
@@ -105,20 +108,24 @@ Generating RTLIL representation for module `\IOBUF'.
 Generating RTLIL representation for module `\ELVDS_OBUF'.
 Generating RTLIL representation for module `\TLVDS_OBUF'.
 Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
 Generating RTLIL representation for module `\OSER8'.
 Generating RTLIL representation for module `\OSER10'.
 Generating RTLIL representation for module `\OVIDEO'.
 Generating RTLIL representation for module `\OSER16'.
 Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
 Generating RTLIL representation for module `\IDES8'.
 Generating RTLIL representation for module `\IDES10'.
 Generating RTLIL representation for module `\IVIDEO'.
 Generating RTLIL representation for module `\IDES16'.
 Generating RTLIL representation for module `\IDDR'.
 Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
 Generating RTLIL representation for module `\ODDR'.
 Generating RTLIL representation for module `\ODDRC'.
 Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
 Generating RTLIL representation for module `\ALU'.
 Generating RTLIL representation for module `\RAM16S1'.
 Generating RTLIL representation for module `\RAM16S2'.
@@ -140,43 +147,21 @@ Generating RTLIL representation for module `\OSCF'.
 Generating RTLIL representation for module `\OSCH'.
 Generating RTLIL representation for module `\OSCW'.
 Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\EMCU'.
 Successfully finished Verilog frontend.
 
-6.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/cells_xtra.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/cells_xtra.v' to AST representation.
-Generating RTLIL representation for module `\MUX2_MUX8'.
-Generating RTLIL representation for module `\MUX2_MUX16'.
-Generating RTLIL representation for module `\MUX2_MUX32'.
-Generating RTLIL representation for module `\MUX4'.
-Generating RTLIL representation for module `\MUX8'.
-Generating RTLIL representation for module `\MUX16'.
-Generating RTLIL representation for module `\MUX32'.
+7.2. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_xtra_gw1n.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_xtra_gw1n.v' to AST representation.
 Generating RTLIL representation for module `\LUT5'.
 Generating RTLIL representation for module `\LUT6'.
 Generating RTLIL representation for module `\LUT7'.
 Generating RTLIL representation for module `\LUT8'.
-Generating RTLIL representation for module `\DL'.
-Generating RTLIL representation for module `\DLE'.
-Generating RTLIL representation for module `\DLC'.
-Generating RTLIL representation for module `\DLCE'.
-Generating RTLIL representation for module `\DLP'.
-Generating RTLIL representation for module `\DLPE'.
-Generating RTLIL representation for module `\DLN'.
-Generating RTLIL representation for module `\DLNE'.
-Generating RTLIL representation for module `\DLNC'.
-Generating RTLIL representation for module `\DLNCE'.
-Generating RTLIL representation for module `\DLNP'.
-Generating RTLIL representation for module `\DLNPE'.
 Generating RTLIL representation for module `\INV'.
 Generating RTLIL representation for module `\IODELAY'.
 Generating RTLIL representation for module `\IEM'.
 Generating RTLIL representation for module `\ROM16'.
 Generating RTLIL representation for module `\ROM'.
 Generating RTLIL representation for module `\ROMX9'.
-Generating RTLIL representation for module `\rSDP'.
-Generating RTLIL representation for module `\rSDPX9'.
-Generating RTLIL representation for module `\rROM'.
-Generating RTLIL representation for module `\rROMX9'.
 Generating RTLIL representation for module `\pROM'.
 Generating RTLIL representation for module `\pROMX9'.
 Generating RTLIL representation for module `\SDPB'.
@@ -206,407 +191,294 @@ Generating RTLIL representation for module `\MIPI_IBUF_HS'.
 Generating RTLIL representation for module `\MIPI_IBUF_LP'.
 Generating RTLIL representation for module `\MIPI_OBUF'.
 Generating RTLIL representation for module `\MIPI_OBUF_A'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
 Generating RTLIL representation for module `\I3C_IOBUF'.
 Generating RTLIL representation for module `\CLKDIV'.
 Generating RTLIL representation for module `\DHCEN'.
-Generating RTLIL representation for module `\DLL'.
 Generating RTLIL representation for module `\DLLDLY'.
 Generating RTLIL representation for module `\FLASH96K'.
 Generating RTLIL representation for module `\FLASH256K'.
 Generating RTLIL representation for module `\FLASH608K'.
 Generating RTLIL representation for module `\DCS'.
 Generating RTLIL representation for module `\DQCE'.
-Generating RTLIL representation for module `\FLASH128K'.
-Generating RTLIL representation for module `\MCU'.
-Generating RTLIL representation for module `\USB20_PHY'.
-Generating RTLIL representation for module `\ADC'.
-Generating RTLIL representation for module `\BANDGAP'.
 Generating RTLIL representation for module `\CLKDIV2'.
-Generating RTLIL representation for module `\DCC'.
 Generating RTLIL representation for module `\DHCENC'.
-Generating RTLIL representation for module `\EMCU'.
 Generating RTLIL representation for module `\FLASH64K'.
 Generating RTLIL representation for module `\FLASH64KZ'.
-Generating RTLIL representation for module `\I3C'.
-Generating RTLIL representation for module `\IODELAYA'.
-Generating RTLIL representation for module `\IODELAYC'.
-Generating RTLIL representation for module `\SPMI'.
-Generating RTLIL representation for module `\IODELAYB'.
-Generating RTLIL representation for module `\PLLO'.
-Generating RTLIL representation for module `\DCCG'.
-Generating RTLIL representation for module `\FLASH96KA'.
-Generating RTLIL representation for module `\MIPI_DPHY_RX'.
-Generating RTLIL representation for module `\CLKDIVG'.
 Successfully finished Verilog frontend.
 
-6.3. Executing HIERARCHY pass (managing design hierarchy).
+7.3. Executing HIERARCHY pass (managing design hierarchy).
 
-6.4. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_driver'.
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_driver'.
 Generating RTLIL representation for module `\nes_driver'.
-src/nes_driver.v:92: Warning: Identifier `\data_r' is implicitly declared.
-src/nes_driver.v:92: Warning: Identifier `\data_disponible' is implicitly declared.
 
-6.4.1. Analyzing design hierarchy..
+7.4.1. Analyzing design hierarchy..
 Top module:  \nes_driver
+Parameter \CLK_HZ = 27000000
+Parameter \ACTIVE_LOW = 0
 
-6.4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_shift_reg'.
+7.4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_notify'.
+Parameter \CLK_HZ = 27000000
+Parameter \ACTIVE_LOW = 0
+Generating RTLIL representation for module `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify'.
+
+7.4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_shift_reg'.
 Generating RTLIL representation for module `\nes_shift_reg'.
 
-6.4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_bit_counter'.
+7.4.4. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_bit_counter'.
 Generating RTLIL representation for module `\nes_bit_counter'.
 Parameter \CLK_HZ = 27000000
 
-6.4.4. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_timer'.
+7.4.5. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_timer'.
 Parameter \CLK_HZ = 27000000
 Generating RTLIL representation for module `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000'.
 
-6.4.5. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_fsm'.
+7.4.6. Executing AST frontend in derive mode using pre-parsed AST for module `\nes_fsm'.
 Generating RTLIL representation for module `\nes_fsm'.
 
-6.4.6. Analyzing design hierarchy..
+7.4.7. Analyzing design hierarchy..
 Top module:  \nes_driver
+Used module:     $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify
 Used module:     \nes_shift_reg
 Used module:     \nes_bit_counter
 Used module:     $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000
 Used module:     \nes_fsm
 
-6.4.7. Analyzing design hierarchy..
+7.4.8. Analyzing design hierarchy..
 Top module:  \nes_driver
+Used module:     $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify
 Used module:     \nes_shift_reg
 Used module:     \nes_bit_counter
 Used module:     $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000
 Used module:     \nes_fsm
 Removing unused module `$abstract\nes_driver'.
+Removing unused module `$abstract\nes_notify'.
 Removing unused module `$abstract\nes_fsm'.
 Removing unused module `$abstract\nes_shift_reg'.
 Removing unused module `$abstract\nes_bit_counter'.
 Removing unused module `$abstract\nes_timer'.
-Removed 5 unused modules.
+Removed 6 unused modules.
 
-6.5. Executing PROC pass (convert processes to netlists).
+7.5. Executing PROC pass (convert processes to netlists).
 
-6.5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `\ALU.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:913$226'.
-Cleaned up 1 empty switch.
+7.5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
 
-6.5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:535$222 in module DFFNCE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:515$220 in module DFFNC.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:496$218 in module DFFNPE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:476$216 in module DFFNP.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:457$214 in module DFFNRE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:437$212 in module DFFNR.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:418$210 in module DFFNSE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:398$208 in module DFFNS.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:348$202 in module DFFCE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:328$200 in module DFFC.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:309$198 in module DFFPE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:289$196 in module DFFP.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:270$194 in module DFFRE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:250$192 in module DFFR.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:231$190 in module DFFSE.
-Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/gowin/cells_sim.v:211$188 in module DFFS.
-Marked 1 switch rules as full_case in process $proc$src/nes_fsm.v:90$293 in module nes_fsm.
-Marked 5 switch rules as full_case in process $proc$src/nes_fsm.v:67$291 in module nes_fsm.
-Marked 1 switch rules as full_case in process $proc$src/nes_fsm.v:61$289 in module nes_fsm.
-Marked 2 switch rules as full_case in process $proc$src/nes_timer.v:34$280 in module $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.
-Marked 1 switch rules as full_case in process $proc$src/nes_bit_counter.v:22$276 in module nes_bit_counter.
-Marked 1 switch rules as full_case in process $proc$src/nes_shift_reg.v:27$273 in module nes_shift_reg.
+7.5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $src/nes_fsm.v:90$proc$417 in module nes_fsm.
+Marked 5 switch rules as full_case in process $src/nes_fsm.v:67$proc$415 in module nes_fsm.
+Marked 1 switch rules as full_case in process $src/nes_fsm.v:61$proc$413 in module nes_fsm.
+Marked 2 switch rules as full_case in process $src/nes_timer.v:34$proc$404 in module $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.
+Marked 1 switch rules as full_case in process $src/nes_bit_counter.v:22$proc$400 in module nes_bit_counter.
+Marked 1 switch rules as full_case in process $src/nes_shift_reg.v:27$proc$397 in module nes_shift_reg.
+Marked 4 switch rules as full_case in process $src/nes_notify.v:99$proc$378 in module $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.
+Marked 1 switch rules as full_case in process $src/nes_notify.v:86$proc$361 in module $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.
 Removed a total of 0 dead cases.
 
-6.5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
-Removed 10 redundant assignments.
-Promoted 36 assignments to connections.
+7.5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 30 assignments to connections.
 
-6.5.4. Executing PROC_INIT pass (extract init attributes).
-Found init rule in `\DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$223'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$221'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$219'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$217'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$215'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$213'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$211'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$209'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$207'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFN.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$205'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$203'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$201'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$199'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$197'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$195'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$193'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$191'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$189'.
-  Set init value: \Q = 1'1
-Found init rule in `\DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$187'.
-  Set init value: \Q = 1'0
-Found init rule in `\DFF.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$185'.
-  Set init value: \Q = 1'0
-Found init rule in `\nes_fsm.$proc$src/nes_fsm.v:57$294'.
+7.5.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\nes_fsm.$src/nes_fsm.v:57$proc$418'.
   Set init value: \state = 3'000
-Found init rule in `\nes_driver.$proc$src/nes_driver.v:81$272'.
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:83$proc$396'.
+  Set init value: \bit_cnt = 4'0000
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:82$proc$395'.
+  Set init value: \baud_cnt = 16'0000000000000000
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:81$proc$394'.
+  Set init value: \sh = 10'1111111111
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:80$proc$393'.
+  Set init value: \tx_busy = 1'0
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:79$proc$392'.
+  Set init value: \msg_idx = 4'0110
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:37$proc$391'.
+  Set init value: \msg_data = 8'00000000
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:36$proc$390'.
+  Set init value: \start_msg = 1'0
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:33$proc$389'.
+  Set init value: \data_out = 8'00000000
+  Set init value: \irq = 1'0
+  Set init value: \data_disponible = 1'0
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:32$proc$388'.
+  Set init value: \dav_cnt = 16'0000000000000000
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:31$proc$387'.
+  Set init value: \irq_cnt = 16'0000000000000000
+Found init rule in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:30$proc$386'.
+  Set init value: \prev = 8'00000000
+Found init rule in `\nes_driver.$src/nes_driver.v:98$proc$344'.
+  Set init value: \clock_seen = 1'0
+Found init rule in `\nes_driver.$src/nes_driver.v:97$proc$343'.
+  Set init value: \latch_seen = 1'0
+Found init rule in `\nes_driver.$src/nes_driver.v:93$proc$342'.
   Set init value: \test_cnt = 24'000000000000000000000000
 
-6.5.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \CLEAR in `\DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:535$222'.
-Found async reset \CLEAR in `\DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:515$220'.
-Found async reset \PRESET in `\DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:496$218'.
-Found async reset \PRESET in `\DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:476$216'.
-Found async reset \CLEAR in `\DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:348$202'.
-Found async reset \CLEAR in `\DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:328$200'.
-Found async reset \PRESET in `\DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:309$198'.
-Found async reset \PRESET in `\DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:289$196'.
+7.5.5. Executing PROC_ARST pass (detect async resets in processes).
 
-6.5.6. Executing PROC_ROM pass (convert switches to ROMs).
+7.5.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
-<suppressed ~31 debug messages>
+<suppressed ~29 debug messages>
 
-6.5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\ALU.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:913$226'.
-Creating decoders for process `\DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$223'.
-Creating decoders for process `\DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:535$222'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$221'.
-Creating decoders for process `\DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:515$220'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$219'.
-Creating decoders for process `\DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:496$218'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$217'.
-Creating decoders for process `\DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:476$216'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$215'.
-Creating decoders for process `\DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:457$214'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$213'.
-Creating decoders for process `\DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:437$212'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$211'.
-Creating decoders for process `\DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:418$210'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$209'.
-Creating decoders for process `\DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:398$208'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$207'.
-Creating decoders for process `\DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:381$206'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFN.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$205'.
-Creating decoders for process `\DFFN.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:366$204'.
-Creating decoders for process `\DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$203'.
-Creating decoders for process `\DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:348$202'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$201'.
-Creating decoders for process `\DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:328$200'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$199'.
-Creating decoders for process `\DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:309$198'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$197'.
-Creating decoders for process `\DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:289$196'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$195'.
-Creating decoders for process `\DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:270$194'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$193'.
-Creating decoders for process `\DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:250$192'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$191'.
-Creating decoders for process `\DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:231$190'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$189'.
-Creating decoders for process `\DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:211$188'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$187'.
-Creating decoders for process `\DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:194$186'.
-     1/1: $0\Q[0:0]
-Creating decoders for process `\DFF.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$185'.
-Creating decoders for process `\DFF.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:179$184'.
-Creating decoders for process `\nes_fsm.$proc$src/nes_fsm.v:57$294'.
-Creating decoders for process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
+7.5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\nes_fsm.$src/nes_fsm.v:57$proc$418'.
+Creating decoders for process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
      1/6: $1\time_rst[0:0]
      2/6: $1\cnt_en[0:0]
      3/6: $1\shift_en[0:0]
      4/6: $1\ready[0:0]
      5/6: $1\clock[0:0]
      6/6: $1\latch[0:0]
-Creating decoders for process `\nes_fsm.$proc$src/nes_fsm.v:67$291'.
+Creating decoders for process `\nes_fsm.$src/nes_fsm.v:67$proc$415'.
      1/5: $5\next_state[2:0]
      2/5: $4\next_state[2:0]
      3/5: $3\next_state[2:0]
      4/5: $2\next_state[2:0]
      5/5: $1\next_state[2:0]
-Creating decoders for process `\nes_fsm.$proc$src/nes_fsm.v:61$289'.
+Creating decoders for process `\nes_fsm.$src/nes_fsm.v:61$proc$413'.
      1/1: $0\state[2:0]
-Creating decoders for process `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$proc$src/nes_timer.v:34$280'.
+Creating decoders for process `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$src/nes_timer.v:34$proc$404'.
      1/1: $0\cnt[11:0]
-Creating decoders for process `\nes_bit_counter.$proc$src/nes_bit_counter.v:22$276'.
+Creating decoders for process `\nes_bit_counter.$src/nes_bit_counter.v:22$proc$400'.
      1/2: $0\count[2:0]
      2/2: $0\bits_done[0:0]
-Creating decoders for process `\nes_shift_reg.$proc$src/nes_shift_reg.v:27$273'.
+Creating decoders for process `\nes_shift_reg.$src/nes_shift_reg.v:27$proc$397'.
      1/1: $0\sreg[7:0]
-Creating decoders for process `\nes_driver.$proc$src/nes_driver.v:81$272'.
-Creating decoders for process `\nes_driver.$proc$src/nes_driver.v:82$270'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:83$proc$396'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:82$proc$395'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:81$proc$394'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:80$proc$393'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:79$proc$392'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:37$proc$391'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:36$proc$390'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:33$proc$389'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:32$proc$388'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:31$proc$387'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:30$proc$386'.
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+     1/5: $0\bit_cnt[3:0]
+     2/5: $0\baud_cnt[15:0]
+     3/5: $0\sh[9:0]
+     4/5: $0\tx_busy[0:0]
+     5/5: $0\msg_idx[3:0]
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:86$proc$361'.
+     1/5: $1\cur_byte[7:0]
+     2/5: $1\hexchar$func$src/nes_notify.v:91$346.n[3:0]$369
+     3/5: $1\hexchar$func$src/nes_notify.v:91$346.$result[7:0]$368
+     4/5: $1\hexchar$func$src/nes_notify.v:90$345.n[3:0]$367
+     5/5: $1\hexchar$func$src/nes_notify.v:90$345.$result[7:0]$366
+Creating decoders for process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+     1/8: $0\start_msg[0:0]
+     2/8: $0\msg_data[7:0]
+     3/8: $0\dav_cnt[15:0]
+     4/8: $0\irq_cnt[15:0]
+     5/8: $0\prev[7:0]
+     6/8: $0\data_disponible[0:0]
+     7/8: $0\irq[0:0]
+     8/8: $0\data_out[7:0]
+Creating decoders for process `\nes_driver.$src/nes_driver.v:98$proc$344'.
+Creating decoders for process `\nes_driver.$src/nes_driver.v:97$proc$343'.
+Creating decoders for process `\nes_driver.$src/nes_driver.v:93$proc$342'.
+Creating decoders for process `\nes_driver.$src/nes_driver.v:99$proc$341'.
+     1/2: $0\clock_seen[0:0]
+     2/2: $0\latch_seen[0:0]
+Creating decoders for process `\nes_driver.$src/nes_driver.v:94$proc$339'.
 
-6.5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\nes_fsm.\latch' from process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-No latch inferred for signal `\nes_fsm.\clock' from process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-No latch inferred for signal `\nes_fsm.\ready' from process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-No latch inferred for signal `\nes_fsm.\time_rst' from process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-No latch inferred for signal `\nes_fsm.\shift_en' from process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-No latch inferred for signal `\nes_fsm.\cnt_en' from process `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-No latch inferred for signal `\nes_fsm.\next_state' from process `\nes_fsm.$proc$src/nes_fsm.v:67$291'.
+7.5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\nes_fsm.\latch' from process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+No latch inferred for signal `\nes_fsm.\clock' from process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+No latch inferred for signal `\nes_fsm.\ready' from process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+No latch inferred for signal `\nes_fsm.\time_rst' from process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+No latch inferred for signal `\nes_fsm.\shift_en' from process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+No latch inferred for signal `\nes_fsm.\cnt_en' from process `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+No latch inferred for signal `\nes_fsm.\next_state' from process `\nes_fsm.$src/nes_fsm.v:67$proc$415'.
+No latch inferred for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\cur_byte' from process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:86$proc$361'.
 
-6.5.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\ALU.\C' using process `\ALU.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:913$226'.
-  created direct connection (no actual register cell created).
-Creating register for signal `\ALU.\S' using process `\ALU.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:913$226'.
-  created direct connection (no actual register cell created).
-Creating register for signal `\DFFNCE.\Q' using process `\DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:535$222'.
-  created $adff cell `$procdff$439' with negative edge clock and positive level reset.
-Creating register for signal `\DFFNC.\Q' using process `\DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:515$220'.
-  created $adff cell `$procdff$440' with negative edge clock and positive level reset.
-Creating register for signal `\DFFNPE.\Q' using process `\DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:496$218'.
-  created $adff cell `$procdff$441' with negative edge clock and positive level reset.
-Creating register for signal `\DFFNP.\Q' using process `\DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:476$216'.
-  created $adff cell `$procdff$442' with negative edge clock and positive level reset.
-Creating register for signal `\DFFNRE.\Q' using process `\DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:457$214'.
-  created $dff cell `$procdff$443' with negative edge clock.
-Creating register for signal `\DFFNR.\Q' using process `\DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:437$212'.
-  created $dff cell `$procdff$444' with negative edge clock.
-Creating register for signal `\DFFNSE.\Q' using process `\DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:418$210'.
-  created $dff cell `$procdff$445' with negative edge clock.
-Creating register for signal `\DFFNS.\Q' using process `\DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:398$208'.
-  created $dff cell `$procdff$446' with negative edge clock.
-Creating register for signal `\DFFNE.\Q' using process `\DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:381$206'.
-  created $dff cell `$procdff$447' with negative edge clock.
-Creating register for signal `\DFFN.\Q' using process `\DFFN.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:366$204'.
-  created $dff cell `$procdff$448' with negative edge clock.
-Creating register for signal `\DFFCE.\Q' using process `\DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:348$202'.
-  created $adff cell `$procdff$449' with positive edge clock and positive level reset.
-Creating register for signal `\DFFC.\Q' using process `\DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:328$200'.
-  created $adff cell `$procdff$450' with positive edge clock and positive level reset.
-Creating register for signal `\DFFPE.\Q' using process `\DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:309$198'.
-  created $adff cell `$procdff$451' with positive edge clock and positive level reset.
-Creating register for signal `\DFFP.\Q' using process `\DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:289$196'.
-  created $adff cell `$procdff$452' with positive edge clock and positive level reset.
-Creating register for signal `\DFFRE.\Q' using process `\DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:270$194'.
-  created $dff cell `$procdff$453' with positive edge clock.
-Creating register for signal `\DFFR.\Q' using process `\DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:250$192'.
-  created $dff cell `$procdff$454' with positive edge clock.
-Creating register for signal `\DFFSE.\Q' using process `\DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:231$190'.
-  created $dff cell `$procdff$455' with positive edge clock.
-Creating register for signal `\DFFS.\Q' using process `\DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:211$188'.
-  created $dff cell `$procdff$456' with positive edge clock.
-Creating register for signal `\DFFE.\Q' using process `\DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:194$186'.
-  created $dff cell `$procdff$457' with positive edge clock.
-Creating register for signal `\DFF.\Q' using process `\DFF.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:179$184'.
-  created $dff cell `$procdff$458' with positive edge clock.
-Creating register for signal `\nes_fsm.\state' using process `\nes_fsm.$proc$src/nes_fsm.v:61$289'.
-  created $dff cell `$procdff$459' with positive edge clock.
-Creating register for signal `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.\cnt' using process `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$proc$src/nes_timer.v:34$280'.
-  created $dff cell `$procdff$460' with positive edge clock.
-Creating register for signal `\nes_bit_counter.\bits_done' using process `\nes_bit_counter.$proc$src/nes_bit_counter.v:22$276'.
-  created $dff cell `$procdff$461' with positive edge clock.
-Creating register for signal `\nes_bit_counter.\count' using process `\nes_bit_counter.$proc$src/nes_bit_counter.v:22$276'.
-  created $dff cell `$procdff$462' with positive edge clock.
-Creating register for signal `\nes_shift_reg.\sreg' using process `\nes_shift_reg.$proc$src/nes_shift_reg.v:27$273'.
-  created $dff cell `$procdff$463' with positive edge clock.
-Creating register for signal `\nes_driver.\test_cnt' using process `\nes_driver.$proc$src/nes_driver.v:82$270'.
-  created $dff cell `$procdff$464' with positive edge clock.
+7.5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\nes_fsm.\state' using process `\nes_fsm.$src/nes_fsm.v:61$proc$413'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.\cnt' using process `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$src/nes_timer.v:34$proc$404'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `\nes_bit_counter.\bits_done' using process `\nes_bit_counter.$src/nes_bit_counter.v:22$proc$400'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `\nes_bit_counter.\count' using process `\nes_bit_counter.$src/nes_bit_counter.v:22$proc$400'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `\nes_shift_reg.\sreg' using process `\nes_shift_reg.$src/nes_shift_reg.v:27$proc$397'.
+  created $dff cell `$procdff$638' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\msg_idx' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+  created $dff cell `$procdff$639' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\tx_busy' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+  created $dff cell `$procdff$640' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\sh' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+  created $dff cell `$procdff$641' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\baud_cnt' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+  created $dff cell `$procdff$642' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\bit_cnt' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+  created $dff cell `$procdff$643' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\data_out' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$644' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\irq' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$645' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\data_disponible' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$646' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\prev' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$647' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\irq_cnt' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$648' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\dav_cnt' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$649' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\start_msg' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$650' with positive edge clock.
+Creating register for signal `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.\msg_data' using process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+  created $dff cell `$procdff$651' with positive edge clock.
+Creating register for signal `\nes_driver.\latch_seen' using process `\nes_driver.$src/nes_driver.v:99$proc$341'.
+  created $dff cell `$procdff$652' with positive edge clock.
+Creating register for signal `\nes_driver.\clock_seen' using process `\nes_driver.$src/nes_driver.v:99$proc$341'.
+  created $dff cell `$procdff$653' with positive edge clock.
+Creating register for signal `\nes_driver.\test_cnt' using process `\nes_driver.$src/nes_driver.v:94$proc$339'.
+  created $dff cell `$procdff$654' with positive edge clock.
 
-6.5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+7.5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
-6.5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `ALU.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:913$226'.
-Removing empty process `DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$223'.
-Found and cleaned up 1 empty switch in `\DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:535$222'.
-Removing empty process `DFFNCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:535$222'.
-Removing empty process `DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$221'.
-Removing empty process `DFFNC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:515$220'.
-Removing empty process `DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$219'.
-Found and cleaned up 1 empty switch in `\DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:496$218'.
-Removing empty process `DFFNPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:496$218'.
-Removing empty process `DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$217'.
-Removing empty process `DFFNP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:476$216'.
-Removing empty process `DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$215'.
-Found and cleaned up 2 empty switches in `\DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:457$214'.
-Removing empty process `DFFNRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:457$214'.
-Removing empty process `DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$213'.
-Found and cleaned up 1 empty switch in `\DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:437$212'.
-Removing empty process `DFFNR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:437$212'.
-Removing empty process `DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$211'.
-Found and cleaned up 2 empty switches in `\DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:418$210'.
-Removing empty process `DFFNSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:418$210'.
-Removing empty process `DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$209'.
-Found and cleaned up 1 empty switch in `\DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:398$208'.
-Removing empty process `DFFNS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:398$208'.
-Removing empty process `DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$207'.
-Found and cleaned up 1 empty switch in `\DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:381$206'.
-Removing empty process `DFFNE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:381$206'.
-Removing empty process `DFFN.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$205'.
-Removing empty process `DFFN.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:366$204'.
-Removing empty process `DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$203'.
-Found and cleaned up 1 empty switch in `\DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:348$202'.
-Removing empty process `DFFCE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:348$202'.
-Removing empty process `DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$201'.
-Removing empty process `DFFC.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:328$200'.
-Removing empty process `DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$199'.
-Found and cleaned up 1 empty switch in `\DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:309$198'.
-Removing empty process `DFFPE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:309$198'.
-Removing empty process `DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$197'.
-Removing empty process `DFFP.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:289$196'.
-Removing empty process `DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$195'.
-Found and cleaned up 2 empty switches in `\DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:270$194'.
-Removing empty process `DFFRE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:270$194'.
-Removing empty process `DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$193'.
-Found and cleaned up 1 empty switch in `\DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:250$192'.
-Removing empty process `DFFR.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:250$192'.
-Removing empty process `DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$191'.
-Found and cleaned up 2 empty switches in `\DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:231$190'.
-Removing empty process `DFFSE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:231$190'.
-Removing empty process `DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$189'.
-Found and cleaned up 1 empty switch in `\DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:211$188'.
-Removing empty process `DFFS.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:211$188'.
-Removing empty process `DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$187'.
-Found and cleaned up 1 empty switch in `\DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:194$186'.
-Removing empty process `DFFE.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:194$186'.
-Removing empty process `DFF.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:0$185'.
-Removing empty process `DFF.$proc$/usr/bin/../share/yosys/gowin/cells_sim.v:179$184'.
-Removing empty process `nes_fsm.$proc$src/nes_fsm.v:57$294'.
-Found and cleaned up 1 empty switch in `\nes_fsm.$proc$src/nes_fsm.v:90$293'.
-Removing empty process `nes_fsm.$proc$src/nes_fsm.v:90$293'.
-Found and cleaned up 5 empty switches in `\nes_fsm.$proc$src/nes_fsm.v:67$291'.
-Removing empty process `nes_fsm.$proc$src/nes_fsm.v:67$291'.
-Found and cleaned up 1 empty switch in `\nes_fsm.$proc$src/nes_fsm.v:61$289'.
-Removing empty process `nes_fsm.$proc$src/nes_fsm.v:61$289'.
-Found and cleaned up 2 empty switches in `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$proc$src/nes_timer.v:34$280'.
-Removing empty process `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$proc$src/nes_timer.v:34$280'.
-Found and cleaned up 2 empty switches in `\nes_bit_counter.$proc$src/nes_bit_counter.v:22$276'.
-Removing empty process `nes_bit_counter.$proc$src/nes_bit_counter.v:22$276'.
-Found and cleaned up 2 empty switches in `\nes_shift_reg.$proc$src/nes_shift_reg.v:27$273'.
-Removing empty process `nes_shift_reg.$proc$src/nes_shift_reg.v:27$273'.
-Removing empty process `nes_driver.$proc$src/nes_driver.v:81$272'.
-Removing empty process `nes_driver.$proc$src/nes_driver.v:82$270'.
-Cleaned up 31 empty switches.
+7.5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `nes_fsm.$src/nes_fsm.v:57$proc$418'.
+Found and cleaned up 1 empty switch in `\nes_fsm.$src/nes_fsm.v:90$proc$417'.
+Removing empty process `nes_fsm.$src/nes_fsm.v:90$proc$417'.
+Found and cleaned up 5 empty switches in `\nes_fsm.$src/nes_fsm.v:67$proc$415'.
+Removing empty process `nes_fsm.$src/nes_fsm.v:67$proc$415'.
+Found and cleaned up 1 empty switch in `\nes_fsm.$src/nes_fsm.v:61$proc$413'.
+Removing empty process `nes_fsm.$src/nes_fsm.v:61$proc$413'.
+Found and cleaned up 2 empty switches in `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$src/nes_timer.v:34$proc$404'.
+Removing empty process `$paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.$src/nes_timer.v:34$proc$404'.
+Found and cleaned up 2 empty switches in `\nes_bit_counter.$src/nes_bit_counter.v:22$proc$400'.
+Removing empty process `nes_bit_counter.$src/nes_bit_counter.v:22$proc$400'.
+Found and cleaned up 2 empty switches in `\nes_shift_reg.$src/nes_shift_reg.v:27$proc$397'.
+Removing empty process `nes_shift_reg.$src/nes_shift_reg.v:27$proc$397'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:83$proc$396'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:82$proc$395'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:81$proc$394'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:80$proc$393'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:79$proc$392'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:37$proc$391'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:36$proc$390'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:33$proc$389'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:32$proc$388'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:31$proc$387'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:30$proc$386'.
+Found and cleaned up 5 empty switches in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:99$proc$378'.
+Found and cleaned up 1 empty switch in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:86$proc$361'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:86$proc$361'.
+Found and cleaned up 8 empty switches in `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+Removing empty process `$paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.$src/nes_notify.v:40$proc$348'.
+Removing empty process `nes_driver.$src/nes_driver.v:98$proc$344'.
+Removing empty process `nes_driver.$src/nes_driver.v:97$proc$343'.
+Removing empty process `nes_driver.$src/nes_driver.v:93$proc$342'.
+Found and cleaned up 2 empty switches in `\nes_driver.$src/nes_driver.v:99$proc$341'.
+Removing empty process `nes_driver.$src/nes_driver.v:99$proc$341'.
+Removing empty process `nes_driver.$src/nes_driver.v:94$proc$339'.
+Cleaned up 29 empty switches.
 
-6.5.12. Executing OPT_EXPR pass (perform const folding).
+7.5.12. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_fsm.
 <suppressed ~2 debug messages>
 Optimizing module $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.
@@ -614,436 +486,676 @@ Optimizing module nes_bit_counter.
 <suppressed ~2 debug messages>
 Optimizing module nes_shift_reg.
 <suppressed ~1 debug messages>
+Optimizing module $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.
+<suppressed ~10 debug messages>
 Optimizing module nes_driver.
 
-6.6. Executing FLATTEN pass (flatten design).
+7.6. Executing CHECK pass (checking for obvious problems).
+Checking module nes_fsm...
+Checking module $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000...
+Checking module nes_bit_counter...
+Checking module nes_shift_reg...
+Checking module $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify...
+Checking module nes_driver...
+Found and reported 0 problems.
+
+7.7. Executing FLATTEN pass (flatten design).
 Deleting now unused module nes_fsm.
 Deleting now unused module $paramod\nes_timer\CLK_HZ=s32'00000001100110111111110011000000.
 Deleting now unused module nes_bit_counter.
 Deleting now unused module nes_shift_reg.
-<suppressed ~4 debug messages>
+Deleting now unused module $paramod$46b81232b407ccf3221d36295a10bd70bd30d010\nes_notify.
+<suppressed ~5 debug messages>
 
-6.7. Executing TRIBUF pass.
+7.8. Executing TRIBUF pass.
 
-6.8. Executing DEMINOUT pass (demote inout ports to input or output).
+7.9. Executing DEMINOUT pass (demote inout ports to input or output).
 
-6.9. Executing SYNTH pass.
-
-6.9.1. Executing PROC pass (convert processes to netlists).
-
-6.9.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Cleaned up 0 empty switches.
-
-6.9.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Removed a total of 0 dead cases.
-
-6.9.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
-Removed 0 redundant assignments.
-Promoted 0 assignments to connections.
-
-6.9.1.4. Executing PROC_INIT pass (extract init attributes).
-
-6.9.1.5. Executing PROC_ARST pass (detect async resets in processes).
-
-6.9.1.6. Executing PROC_ROM pass (convert switches to ROMs).
-Converted 0 switches.
-
-6.9.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-
-6.9.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-
-6.9.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
-
-6.9.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
-
-6.9.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Cleaned up 0 empty switches.
-
-6.9.1.12. Executing OPT_EXPR pass (perform const folding).
+7.10. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.2. Executing OPT_EXPR pass (perform const folding).
-Optimizing module nes_driver.
-
-6.9.3. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module \nes_driver..
-Removed 5 unused cells and 56 unused wires.
-<suppressed ~9 debug messages>
-
-6.9.4. Executing CHECK pass (checking for obvious problems).
+7.11. Executing CHECK pass (checking for obvious problems).
 Checking module nes_driver...
 Found and reported 0 problems.
 
-6.9.5. Executing OPT pass (performing simple optimizations).
+7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+Removed 44 unused cells and 175 unused wires.
+<suppressed ~53 debug messages>
 
-6.9.5.1. Executing OPT_EXPR pass (perform const folding).
+7.13. Executing OPT pass (performing simple optimizations).
+
+7.13.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.5.2. Executing OPT_MERGE pass (detect identical cells).
+7.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 119 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Computing hashes of 105 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 <suppressed ~42 debug messages>
 Removed a total of 14 cells.
 
-6.9.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_notify.$procmux$553: \u_notify.tx_busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_notify.$procmux$551: \u_notify.tx_busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_notify.$procmux$557: \u_notify.tx_busy -> 1'0
   Analyzing evaluation results.
-    dead port 2/2 on $mux $flatten\u_fsm.$procmux$374.
-    dead port 2/2 on $mux $flatten\u_fsm.$procmux$383.
-    dead port 2/2 on $mux $flatten\u_fsm.$procmux$393.
-    dead port 2/2 on $mux $flatten\u_fsm.$procmux$404.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$454.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$463.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$473.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$484.
 Removed 4 multiplexer ports.
-<suppressed ~11 debug messages>
+<suppressed ~69 debug messages>
 
-6.9.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
-    New ctrl vector for $pmux cell $flatten\u_fsm.$procmux$407: { $flatten\u_fsm.$procmux$405_CMP $flatten\u_fsm.$procmux$344_CMP $flatten\u_fsm.$procmux$343_CMP $flatten\u_fsm.$procmux$349_CMP $flatten\u_fsm.$procmux$342_CMP $auto$opt_reduce.cc:134:opt_pmux$466 }
-    New ctrl vector for $pmux cell $flatten\u_fsm.$procmux$341: $auto$opt_reduce.cc:134:opt_pmux$468
+    New ctrl vector for $pmux cell $flatten\u_fsm.$procmux$421: $auto$opt_reduce.cc:137:opt_pmux$661
+    New ctrl vector for $pmux cell $flatten\u_fsm.$procmux$487: { $auto$opt_reduce.cc:137:opt_pmux$663 $flatten\u_fsm.$procmux$422_CMP $flatten\u_fsm.$procmux$429_CMP $flatten\u_fsm.$procmux$423_CMP $flatten\u_fsm.$procmux$424_CMP $flatten\u_fsm.$procmux$485_CMP }
   Optimizing cells in module \nes_driver.
 Performed a total of 2 changes.
 
-6.9.5.5. Executing OPT_MERGE pass (detect identical cells).
+7.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 103 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Computing hashes of 102 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 <suppressed ~3 debug messages>
 Removed a total of 1 cells.
 
-6.9.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+7.13.6. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.9.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 Removed 0 unused cells and 18 unused wires.
 <suppressed ~1 debug messages>
 
-6.9.5.8. Executing OPT_EXPR pass (perform const folding).
+7.13.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+7.13.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-6.9.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~10 debug messages>
+<suppressed ~63 debug messages>
 
-6.9.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
 Performed a total of 0 changes.
 
-6.9.5.12. Executing OPT_MERGE pass (detect identical cells).
+7.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 102 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.9.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+7.13.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.9.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.9.5.15. Executing OPT_EXPR pass (perform const folding).
+7.13.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.5.16. Finished OPT passes. (There is nothing left to do.)
+7.13.16. Finished fast OPT passes. (There is nothing left to do.)
 
-6.9.6. Executing FSM pass (extract and optimize FSM).
+7.14. Executing FSM pass (extract and optimize FSM).
 
-6.9.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+7.14.1. Executing FSM_DETECT pass (finding FSMs in design).
 Not marking nes_driver.u_fsm.state as FSM state register:
     Register has an initialization value.
 
-6.9.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+7.14.2. Executing FSM_EXTRACT pass (extracting FSM from design).
 
-6.9.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+7.14.3. Executing FSM_OPT pass (simple optimizations of FSMs).
 
-6.9.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.14.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.9.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+7.14.5. Executing FSM_OPT pass (simple optimizations of FSMs).
 
-6.9.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+7.14.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
 
-6.9.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+7.14.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
 
-6.9.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+7.14.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
 
-6.9.7. Executing OPT pass (performing simple optimizations).
+7.15. Executing OPT pass (performing simple optimizations).
 
-6.9.7.1. Executing OPT_EXPR pass (perform const folding).
+7.15.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.7.2. Executing OPT_MERGE pass (detect identical cells).
+7.15.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 102 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.9.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~10 debug messages>
+<suppressed ~63 debug messages>
 
-6.9.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
 Performed a total of 0 changes.
 
-6.9.7.5. Executing OPT_MERGE pass (detect identical cells).
+7.15.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 102 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.9.7.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $flatten\u_timer.$procdff$460 ($dff) from module nes_driver (D = $flatten\u_timer.$add$src/nes_timer.v:40$284_Y, Q = \u_timer.cnt, rval = 12'000000000000).
-Adding SRST signal on $flatten\u_shift_reg.$procdff$463 ($dff) from module nes_driver (D = $flatten\u_shift_reg.$procmux$434_Y, Q = \u_shift_reg.sreg, rval = 8'11111111).
-Adding EN signal on $auto$ff.cc:266:slice$472 ($sdff) from module nes_driver (D = { \data \u_shift_reg.sreg [7:1] }, Q = \u_shift_reg.sreg).
-Adding SRST signal on $flatten\u_fsm.$procdff$459 ($dff) from module nes_driver (D = \u_fsm.next_state, Q = \u_fsm.state, rval = 3'000).
-Adding EN signal on $auto$ff.cc:266:slice$474 ($sdff) from module nes_driver (D = \u_fsm.next_state, Q = \u_fsm.state).
-Adding SRST signal on $flatten\u_bit_counter.$procdff$462 ($dff) from module nes_driver (D = $flatten\u_bit_counter.$procmux$424_Y, Q = \u_bit_counter.count, rval = 3'000).
-Adding EN signal on $auto$ff.cc:266:slice$486 ($sdff) from module nes_driver (D = $flatten\u_bit_counter.$add$src/nes_bit_counter.v:27$278_Y, Q = \u_bit_counter.count).
-Adding SRST signal on $flatten\u_bit_counter.$procdff$461 ($dff) from module nes_driver (D = $flatten\u_bit_counter.$procmux$429_Y, Q = \u_bit_counter.bits_done, rval = 1'0).
-Adding EN signal on $auto$ff.cc:266:slice$488 ($sdff) from module nes_driver (D = $flatten\u_bit_counter.$eq$src/nes_bit_counter.v:28$279_Y, Q = \u_bit_counter.bits_done).
+7.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\u_fsm.$procdff$634 ($dff) from module nes_driver (D = \u_fsm.next_state, Q = \u_fsm.state, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$664 ($sdff) from module nes_driver (D = \u_fsm.next_state, Q = \u_fsm.state).
+Adding SRST signal on $flatten\u_timer.$procdff$635 ($dff) from module nes_driver (D = $flatten\u_timer.$src/nes_timer.v:40$add$408_Y, Q = \u_timer.cnt, rval = 12'000000000000).
+Adding SRST signal on $flatten\u_bit_counter.$procdff$637 ($dff) from module nes_driver (D = $flatten\u_bit_counter.$procmux$504_Y, Q = \u_bit_counter.count, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$679 ($sdff) from module nes_driver (D = $flatten\u_bit_counter.$src/nes_bit_counter.v:27$add$402_Y, Q = \u_bit_counter.count).
+Adding SRST signal on $flatten\u_bit_counter.$procdff$636 ($dff) from module nes_driver (D = $flatten\u_bit_counter.$procmux$509_Y, Q = \u_bit_counter.bits_done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$681 ($sdff) from module nes_driver (D = $flatten\u_bit_counter.$src/nes_bit_counter.v:28$eq$403_Y, Q = \u_bit_counter.bits_done).
+Adding SRST signal on $flatten\u_shift_reg.$procdff$638 ($dff) from module nes_driver (D = $flatten\u_shift_reg.$procmux$514_Y, Q = \u_shift_reg.sreg, rval = 8'11111111).
+Adding EN signal on $auto$ff.cc:337:slice$683 ($sdff) from module nes_driver (D = { \data \u_shift_reg.sreg [7:1] }, Q = \u_shift_reg.sreg).
+Adding SRST signal on $flatten\u_notify.$procdff$650 ($dff) from module nes_driver (D = $flatten\u_notify.$procmux$594_Y, Q = \u_notify.start_msg, rval = 1'0).
+Adding EN signal on $flatten\u_notify.$procdff$647 ($dff) from module nes_driver (D = \u_notify.btn, Q = \u_notify.prev).
+Adding EN signal on $flatten\u_notify.$procdff$651 ($dff) from module nes_driver (D = \u_notify.btn, Q = \u_notify.msg_data).
+Adding EN signal on $flatten\u_notify.$procdff$643 ($dff) from module nes_driver (D = $flatten\u_notify.$0\bit_cnt[3:0], Q = \u_notify.bit_cnt).
+Adding EN signal on $flatten\u_notify.$procdff$642 ($dff) from module nes_driver (D = $flatten\u_notify.$0\baud_cnt[15:0], Q = \u_notify.baud_cnt).
+Adding EN signal on $flatten\u_notify.$procdff$641 ($dff) from module nes_driver (D = $flatten\u_notify.$0\sh[9:0], Q = \u_notify.sh).
+Adding EN signal on $flatten\u_notify.$procdff$639 ($dff) from module nes_driver (D = $flatten\u_notify.$procmux$565_Y, Q = \u_notify.msg_idx).
 
-6.9.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
-Removed 9 unused cells and 9 unused wires.
-<suppressed ~10 debug messages>
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~15 debug messages>
 
-6.9.7.8. Executing OPT_EXPR pass (perform const folding).
+7.15.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
+<suppressed ~4 debug messages>
 
-6.9.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+7.15.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-6.9.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~6 debug messages>
+<suppressed ~43 debug messages>
 
-6.9.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
 Performed a total of 0 changes.
 
-6.9.7.12. Executing OPT_MERGE pass (detect identical cells).
+7.15.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
-Removed a total of 0 cells.
+Computing hashes of 106 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Computing hashes of 103 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
 
-6.9.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+7.15.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.9.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
 
-6.9.7.15. Executing OPT_EXPR pass (perform const folding).
+7.15.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.7.16. Finished OPT passes. (There is nothing left to do.)
+7.15.16. Rerunning OPT passes. (Maybe there is more to do..)
 
-6.9.8. Executing WREDUCE pass (reducing word size of cells).
-Removed top 1 bits (of 2) from port B of cell nes_driver.$auto$opt_dff.cc:195:make_patterns_logic$483 ($ne).
-Removed top 1 bits (of 2) from port B of cell nes_driver.$auto$opt_dff.cc:195:make_patterns_logic$481 ($ne).
-Removed top 1 bits (of 2) from port B of cell nes_driver.$auto$opt_dff.cc:195:make_patterns_logic$479 ($ne).
-Removed top 1 bits (of 2) from port B of cell nes_driver.$auto$opt_dff.cc:195:make_patterns_logic$477 ($ne).
-Removed top 2 bits (of 3) from port B of cell nes_driver.$flatten\u_fsm.$procmux$405_CMP0 ($eq).
-Removed top 1 bits (of 3) from port B of cell nes_driver.$flatten\u_fsm.$procmux$344_CMP0 ($eq).
-Removed top 1 bits (of 3) from port B of cell nes_driver.$flatten\u_fsm.$procmux$343_CMP0 ($eq).
-Removed top 4 bits (of 12) from port B of cell nes_driver.$flatten\u_timer.$eq$src/nes_timer.v:44$286 ($eq).
-Removed top 3 bits (of 12) from port B of cell nes_driver.$flatten\u_timer.$eq$src/nes_timer.v:37$283 ($eq).
-Removed top 2 bits (of 3) from port B of cell nes_driver.$flatten\u_bit_counter.$add$src/nes_bit_counter.v:27$278 ($add).
+7.15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nes_driver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
 
-6.9.9. Executing PEEPOPT pass (run peephole optimizers).
+7.15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nes_driver.
+Performed a total of 0 changes.
 
-6.9.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 103 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
+
+7.15.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.9.11. Executing ALUMACC pass (create $alu and $macc cells).
+7.15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
+
+7.15.23. Finished fast OPT passes. (There is nothing left to do.)
+
+7.16. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell nes_driver.$flatten\u_fsm.$procmux$485_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell nes_driver.$flatten\u_fsm.$procmux$424_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell nes_driver.$flatten\u_fsm.$procmux$423_CMP0 ($eq).
+Removed top 4 bits (of 12) from port B of cell nes_driver.$flatten\u_timer.$src/nes_timer.v:44$eq$410 ($eq).
+Removed top 3 bits (of 12) from port B of cell nes_driver.$flatten\u_timer.$src/nes_timer.v:37$eq$407 ($eq).
+Removed top 2 bits (of 3) from port B of cell nes_driver.$flatten\u_bit_counter.$src/nes_bit_counter.v:27$add$402 ($add).
+Removed top 8 bits (of 16) from port B of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:111$eq$382 ($eq).
+Removed top 1 bits (of 4) from port B of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:101$lt$380 ($lt).
+Removed top 2 bits (of 8) from port A of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$376 ($add).
+Removed top 1 bits (of 8) from port Y of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$376 ($add).
+Removed top 2 bits (of 8) from port A of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$375 ($add).
+Removed top 1 bits (of 8) from port Y of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$375 ($add).
+Removed top 28 bits (of 32) from port B of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$lt$374 ($lt).
+Removed top 2 bits (of 8) from port A of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$372 ($add).
+Removed top 1 bits (of 8) from port Y of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$372 ($add).
+Removed top 2 bits (of 8) from port A of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$371 ($add).
+Removed top 1 bits (of 8) from port Y of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$371 ($add).
+Removed top 28 bits (of 32) from port B of cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$lt$370 ($lt).
+Removed top 3 bits (of 4) from port B of cell nes_driver.$flatten\u_notify.$procmux$574_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell nes_driver.$flatten\u_notify.$procmux$573_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell nes_driver.$flatten\u_notify.$procmux$572_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell nes_driver.$flatten\u_notify.$procmux$571_CMP0 ($eq).
+Removed top 1 bits (of 8) from mux cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$ternary$377 ($mux).
+Removed top 1 bits (of 8) from mux cell nes_driver.$flatten\u_notify.$src/nes_notify.v:76$ternary$373 ($mux).
+Removed top 1 bits (of 8) from wire nes_driver.$flatten\u_notify.$src/nes_notify.v:76$ternary$373_Y.
+Removed top 1 bits (of 8) from wire nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$372_Y.
+Removed top 1 bits (of 8) from wire nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$371_Y.
+Removed top 1 bits (of 8) from wire nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$375_Y.
+Removed top 1 bits (of 8) from wire nes_driver.$flatten\u_notify.$src/nes_notify.v:76$add$376_Y.
+Removed top 1 bits (of 8) from wire nes_driver.$flatten\u_notify.$src/nes_notify.v:76$ternary$377_Y.
+
+7.17. Executing PEEPOPT pass (run peephole optimizers).
+
+7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+7.19. Executing SHARE pass (SAT-based resource sharing).
+
+7.20. Executing TECHMAP pass (map to technology primitives).
+
+7.20.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+7.20.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7.21. Executing TECHMAP pass (map to technology primitives).
+
+7.21.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+7.21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7.22. Executing TECHMAP pass (map to technology primitives).
+
+7.22.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+7.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7.23. Executing TECHMAP pass (map to technology primitives).
+
+7.23.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+7.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+7.24. Executing TECHMAP pass (map to technology primitives).
+
+7.24.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/dsp_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL9X9'.
+Generating RTLIL representation for module `$__MUL18X18'.
+Generating RTLIL representation for module `$__MUL36X36'.
+Successfully finished Verilog frontend.
+
+7.24.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+7.25. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module nes_driver:
-  creating $macc model for $flatten\u_bit_counter.$add$src/nes_bit_counter.v:27$278 ($add).
-  creating $macc model for $flatten\u_timer.$add$src/nes_timer.v:40$284 ($add).
-  creating $alu model for $macc $flatten\u_timer.$add$src/nes_timer.v:40$284.
-  creating $alu model for $macc $flatten\u_bit_counter.$add$src/nes_bit_counter.v:27$278.
-  creating $alu cell for $flatten\u_bit_counter.$add$src/nes_bit_counter.v:27$278: $auto$alumacc.cc:485:replace_alu$490
-  creating $alu cell for $flatten\u_timer.$add$src/nes_timer.v:40$284: $auto$alumacc.cc:485:replace_alu$493
-  created 2 $alu and 0 $macc cells.
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:117$add$385 ($add).
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:115$add$384 ($add).
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:106$add$381 ($add).
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:76$add$376 ($add).
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:76$add$375 ($add).
+  creating $macc model for $flatten\u_bit_counter.$src/nes_bit_counter.v:27$add$402 ($add).
+  creating $macc model for $flatten\u_timer.$src/nes_timer.v:40$add$408 ($add).
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:76$add$371 ($add).
+  creating $macc model for $flatten\u_notify.$src/nes_notify.v:76$add$372 ($add).
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:76$add$372.
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:76$add$371.
+  creating $alu model for $macc $flatten\u_timer.$src/nes_timer.v:40$add$408.
+  creating $alu model for $macc $flatten\u_bit_counter.$src/nes_bit_counter.v:27$add$402.
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:76$add$375.
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:76$add$376.
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:106$add$381.
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:115$add$384.
+  creating $alu model for $macc $flatten\u_notify.$src/nes_notify.v:117$add$385.
+  creating $alu model for $flatten\u_notify.$src/nes_notify.v:101$lt$380 ($lt): new $alu
+  creating $alu model for $flatten\u_notify.$src/nes_notify.v:76$lt$370 ($lt): new $alu
+  creating $alu model for $flatten\u_notify.$src/nes_notify.v:76$lt$374 ($lt): new $alu
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:76$lt$374: $auto$alumacc.cc:578:replace_alu$725
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:76$lt$370: $auto$alumacc.cc:578:replace_alu$730
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:101$lt$380: $auto$alumacc.cc:578:replace_alu$735
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:117$add$385: $auto$alumacc.cc:578:replace_alu$740
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:115$add$384: $auto$alumacc.cc:578:replace_alu$743
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:106$add$381: $auto$alumacc.cc:578:replace_alu$746
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:76$add$376: $auto$alumacc.cc:578:replace_alu$749
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:76$add$375: $auto$alumacc.cc:578:replace_alu$752
+  creating $alu cell for $flatten\u_bit_counter.$src/nes_bit_counter.v:27$add$402: $auto$alumacc.cc:578:replace_alu$755
+  creating $alu cell for $flatten\u_timer.$src/nes_timer.v:40$add$408: $auto$alumacc.cc:578:replace_alu$758
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:76$add$371: $auto$alumacc.cc:578:replace_alu$761
+  creating $alu cell for $flatten\u_notify.$src/nes_notify.v:76$add$372: $auto$alumacc.cc:578:replace_alu$764
+  created 12 $alu and 0 $macc cells.
 
-6.9.12. Executing SHARE pass (SAT-based resource sharing).
+7.26. Executing OPT pass (performing simple optimizations).
 
-6.9.13. Executing OPT pass (performing simple optimizations).
-
-6.9.13.1. Executing OPT_EXPR pass (perform const folding).
+7.26.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
+<suppressed ~7 debug messages>
 
-6.9.13.2. Executing OPT_MERGE pass (detect identical cells).
+7.26.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 106 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.9.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.26.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~6 debug messages>
+<suppressed ~43 debug messages>
 
-6.9.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.26.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
 Performed a total of 0 changes.
 
-6.9.13.5. Executing OPT_MERGE pass (detect identical cells).
+7.26.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 106 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.9.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+7.26.6. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.9.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.26.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
+Removed 2 unused cells and 5 unused wires.
+<suppressed ~3 debug messages>
 
-6.9.13.8. Executing OPT_EXPR pass (perform const folding).
+7.26.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.9.13.9. Finished OPT passes. (There is nothing left to do.)
+7.26.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-6.9.14. Executing MEMORY pass.
+7.26.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nes_driver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
 
-6.9.14.1. Executing OPT_MEM pass (optimize memories).
-Performed a total of 0 transformations.
+7.26.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nes_driver.
+Performed a total of 0 changes.
 
-6.9.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
-Performed a total of 0 transformations.
+7.26.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 104 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
 
-6.9.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+7.26.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.9.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
-
-6.9.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
-
-6.9.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.26.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.9.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+7.26.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
 
-6.9.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+7.26.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.27. Executing MEMORY pass.
+
+7.27.1. Executing OPT_MEM pass (optimize memories).
 Performed a total of 0 transformations.
 
-6.9.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.27.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.27.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.27.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.27.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.27.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.9.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+7.27.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
 
-6.9.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.27.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.27.9. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.10. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+7.27.10. Executing MEMORY_COLLECT pass (generating $mem cells).
 
-6.11. Executing TECHMAP pass (map to technology primitives).
+7.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
 
-6.11.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/lutrams_map.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/lutrams_map.v' to AST representation.
-Generating RTLIL representation for module `\$__GOWIN_LUTRAM_'.
+7.29. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+7.30. Executing TECHMAP pass (map to technology primitives).
+
+7.30.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/lutrams_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_LUTRAM_'.
 Successfully finished Verilog frontend.
 
-6.11.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/brams_map.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/brams_map.v' to AST representation.
-Generating RTLIL representation for module `\$__GOWIN_SP_'.
-Generating RTLIL representation for module `\$__GOWIN_DP_'.
-Generating RTLIL representation for module `\$__GOWIN_SDP_'.
+7.30.2. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/brams_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_SP_'.
+Generating RTLIL representation for module `$__GOWIN_DP_'.
+Generating RTLIL representation for module `$__GOWIN_SDP_'.
 Successfully finished Verilog frontend.
 
-6.11.3. Continuing TECHMAP pass.
+7.30.3. Continuing TECHMAP pass.
 No more expansions possible.
 <suppressed ~6 debug messages>
 
-6.12. Executing OPT pass (performing simple optimizations).
+7.31. Executing OPT pass (performing simple optimizations).
 
-6.12.1. Executing OPT_EXPR pass (perform const folding).
+7.31.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
+<suppressed ~30 debug messages>
+
+7.31.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 89 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
+
+7.31.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$690 ($dffe) from module nes_driver (D = $flatten\u_notify.$procmux$523_Y, Q = \u_notify.bit_cnt, rval = 4'0000).
+Adding SRST signal on $auto$ff.cc:337:slice$699 ($dffe) from module nes_driver (D = $flatten\u_notify.$src/nes_notify.v:117$add$385_Y, Q = \u_notify.baud_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$709 ($dffe) from module nes_driver (D = $flatten\u_notify.$src/nes_notify.v:106$add$381_Y, Q = \u_notify.msg_idx, rval = 4'0000).
+
+7.31.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+Removed 7 unused cells and 31 unused wires.
 <suppressed ~8 debug messages>
 
-6.12.2. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `\nes_driver'.
-Removed a total of 0 cells.
+7.31.5. Rerunning OPT passes. (Removed registers in this run.)
 
-6.12.3. Executing OPT_DFF pass (perform DFF optimizations).
-
-6.12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module \nes_driver..
-Removed 0 unused cells and 8 unused wires.
-<suppressed ~1 debug messages>
-
-6.12.5. Finished fast OPT passes.
-
-6.13. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
-
-6.14. Executing OPT pass (performing simple optimizations).
-
-6.14.1. Executing OPT_EXPR pass (perform const folding).
+7.31.6. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.14.2. Executing OPT_MERGE pass (detect identical cells).
+7.31.7. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 84 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Computing hashes of 83 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.31.8. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$702 ($dffe) from module nes_driver (D = \u_notify.sh [1], Q = \u_notify.sh [0], rval = 1'0).
+
+7.31.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+7.31.10. Rerunning OPT passes. (Removed registers in this run.)
+
+7.31.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
+
+7.31.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 84 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.31.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.31.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+
+7.31.15. Finished fast OPT passes.
+
+7.32. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.33. Executing OPT pass (performing simple optimizations).
+
+7.33.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
+
+7.33.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 84 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
+
+7.33.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~2 debug messages>
+<suppressed ~15 debug messages>
 
-6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.33.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
-    Consolidated identical input bits for $mux cell $flatten\u_fsm.$ternary$src/nes_fsm.v:81$292:
+    Consolidated identical input bits for $mux cell $flatten\u_fsm.$src/nes_fsm.v:81$ternary$416:
       Old ports: A=3'011, B=3'110, Y=$flatten\u_fsm.$5\next_state[2:0]
       New ports: A=2'01, B=2'10, Y={ $flatten\u_fsm.$5\next_state[2:0] [2] $flatten\u_fsm.$5\next_state[2:0] [0] }
       New connections: $flatten\u_fsm.$5\next_state[2:0] [1] = 1'1
+    Consolidated identical input bits for $pmux cell $flatten\u_notify.$procmux$570:
+      Old ports: A=8'00001010, B={ 17'00110000011110000 $auto$wreduce.cc:514:run$716 [6:0] 1'0 $auto$wreduce.cc:514:run$721 [6:0] 8'00001101 }, Y=\u_notify.cur_byte
+      New ports: A=7'0001010, B={ 14'01100001111000 $auto$wreduce.cc:514:run$716 [6:0] $auto$wreduce.cc:514:run$721 [6:0] 7'0001101 }, Y=\u_notify.cur_byte [6:0]
+      New connections: \u_notify.cur_byte [7] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_notify.$procmux$547:
+      Old ports: A={ 1'1 \u_notify.cur_byte 1'0 }, B={ 1'1 \u_notify.sh [9:1] }, Y=$flatten\u_notify.$0\sh[9:0]
+      New ports: A={ \u_notify.cur_byte 1'0 }, B=\u_notify.sh [9:1], Y=$flatten\u_notify.$0\sh[9:0] [8:0]
+      New connections: $flatten\u_notify.$0\sh[9:0] [9] = 1'1
   Optimizing cells in module \nes_driver.
-Performed a total of 1 changes.
+Performed a total of 3 changes.
 
-6.14.5. Executing OPT_MERGE pass (detect identical cells).
+7.33.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 84 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+7.33.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 1-bit at position 8 on $auto$ff.cc:337:slice$785 ($dffe) from module nes_driver.
 
-6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.33.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.14.8. Executing OPT_EXPR pass (perform const folding).
+7.33.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+7.33.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.33.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \nes_driver..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~2 debug messages>
+<suppressed ~15 debug messages>
 
-6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.33.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \nes_driver.
 Performed a total of 0 changes.
 
-6.14.12. Executing OPT_MERGE pass (detect identical cells).
+7.33.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
+Computing hashes of 84 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
 Removed a total of 0 cells.
 
-6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+7.33.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.33.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
 
-6.14.15. Executing OPT_EXPR pass (perform const folding).
+7.33.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.14.16. Finished OPT passes. (There is nothing left to do.)
+7.33.16. Finished fast OPT passes. (There is nothing left to do.)
 
-6.15. Executing TECHMAP pass (map to technology primitives).
+7.34. Executing TECHMAP pass (map to technology primitives).
 
-6.15.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
-Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+7.34.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
 Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
 Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
 Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
@@ -1053,287 +1165,829 @@ Generating RTLIL representation for module `\_90_simplemap_registers'.
 Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
 Generating RTLIL representation for module `\_90_shift_shiftx'.
 Generating RTLIL representation for module `\_90_fa'.
-Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
 Generating RTLIL representation for module `\_90_alu'.
 Generating RTLIL representation for module `\_90_macc'.
 Generating RTLIL representation for module `\_90_alumacc'.
-Generating RTLIL representation for module `\$__div_mod_u'.
-Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
 Generating RTLIL representation for module `\_90_div'.
 Generating RTLIL representation for module `\_90_mod'.
-Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `$__div_mod_floor'.
 Generating RTLIL representation for module `\_90_divfloor'.
 Generating RTLIL representation for module `\_90_modfloor'.
 Generating RTLIL representation for module `\_90_pow'.
-Generating RTLIL representation for module `\_90_pmux'.
 Generating RTLIL representation for module `\_90_demux'.
 Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
 Successfully finished Verilog frontend.
 
-6.15.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/arith_map.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/arith_map.v' to AST representation.
+7.34.2. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/arith_map.v' to AST representation.
 Generating RTLIL representation for module `\_80_gw1n_alu'.
 Successfully finished Verilog frontend.
 
-6.15.3. Continuing TECHMAP pass.
-Using extmapper simplemap for cells of type $ne.
+7.34.3. Continuing TECHMAP pass.
 Using extmapper simplemap for cells of type $reduce_or.
-Using extmapper simplemap for cells of type $sdff.
-Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$2116a631f856d4d4902c2618dca73dafa3b8c9c0\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$8749c0efa219d6160b77c501d93e918c0ebd8355\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffce.
 Using extmapper simplemap for cells of type $logic_not.
-Using template $paramod$57f63e8a3282e053be0430389b09fa050ac7dca0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pmux.
 Using extmapper simplemap for cells of type $eq.
 Using extmapper simplemap for cells of type $mux.
 Using extmapper simplemap for cells of type $logic_or.
-Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_80_gw1n_alu for cells of type $alu.
-Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_80_gw1n_alu for cells of type $alu.
-Using extmapper simplemap for cells of type $not.
-Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $dff.
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $pos.
 No more expansions possible.
-<suppressed ~190 debug messages>
+<suppressed ~377 debug messages>
 
-6.16. Executing OPT pass (performing simple optimizations).
+7.35. Executing OPT pass (performing simple optimizations).
 
-6.16.1. Executing OPT_EXPR pass (perform const folding).
+7.35.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
-<suppressed ~139 debug messages>
+<suppressed ~358 debug messages>
 
-6.16.2. Executing OPT_MERGE pass (detect identical cells).
+7.35.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\nes_driver'.
-<suppressed ~48 debug messages>
-Removed a total of 16 cells.
+Computing hashes of 427 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Computing hashes of 394 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Computing hashes of 391 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
 
-6.16.3. Executing OPT_DFF pass (perform DFF optimizations).
+7.35.3. Executing OPT_DFF pass (perform DFF optimizations).
 
-6.16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.35.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
-Removed 0 unused cells and 117 unused wires.
-<suppressed ~1 debug messages>
+Removed 18 unused cells and 380 unused wires.
+<suppressed ~19 debug messages>
 
-6.16.5. Finished fast OPT passes.
+7.35.5. Finished fast OPT passes.
 
-6.17. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+7.36. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+Mapping port nes_driver.tx using OBUF.
 Mapping port nes_driver.buttons using OBUF.
-Mapping port nes_driver.clk_in using IBUF.
-Mapping port nes_driver.clock using OBUF.
-Mapping port nes_driver.data using IBUF.
-Mapping port nes_driver.latch using OBUF.
 Mapping port nes_driver.ready using OBUF.
-Mapping port nes_driver.rst_n using IBUF.
+Mapping port nes_driver.clock using OBUF.
+Mapping port nes_driver.latch using OBUF.
+Mapping port nes_driver.data using IBUF.
 Mapping port nes_driver.start_read using IBUF.
+Mapping port nes_driver.rst_n using IBUF.
+Mapping port nes_driver.clk_in using IBUF.
 
-6.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.37. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \nes_driver..
-Removed 0 unused cells and 8 unused wires.
+Removed 0 unused cells and 9 unused wires.
 <suppressed ~1 debug messages>
 
-6.19. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+7.38. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
 
-6.20. Executing TECHMAP pass (map to technology primitives).
+7.39. Executing TECHMAP pass (map to technology primitives).
 
-6.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/cells_map.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/cells_map.v' to AST representation.
-Generating RTLIL representation for module `\$_DFF_N_'.
-Generating RTLIL representation for module `\$_DFF_P_'.
-Generating RTLIL representation for module `\$_DFFE_PP_'.
-Generating RTLIL representation for module `\$_DFFE_NP_'.
-Generating RTLIL representation for module `\$_SDFF_PP0_'.
-Generating RTLIL representation for module `\$_SDFF_NP0_'.
-Generating RTLIL representation for module `\$_SDFFE_PP0P_'.
-Generating RTLIL representation for module `\$_SDFFE_NP0P_'.
-Generating RTLIL representation for module `\$_SDFF_PP1_'.
-Generating RTLIL representation for module `\$_SDFF_NP1_'.
-Generating RTLIL representation for module `\$_SDFFE_PP1P_'.
-Generating RTLIL representation for module `\$_SDFFE_NP1P_'.
-Generating RTLIL representation for module `\$_DFF_PP1_'.
-Generating RTLIL representation for module `\$_DFF_NP1_'.
-Generating RTLIL representation for module `\$_DFF_PP0_'.
-Generating RTLIL representation for module `\$_DFF_NP0_'.
-Generating RTLIL representation for module `\$_DFFE_PP1P_'.
-Generating RTLIL representation for module `\$_DFFE_NP1P_'.
-Generating RTLIL representation for module `\$_DFFE_PP0P_'.
-Generating RTLIL representation for module `\$_DFFE_NP0P_'.
-Generating RTLIL representation for module `\$lut'.
+7.39.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
 Successfully finished Verilog frontend.
 
-6.20.2. Continuing TECHMAP pass.
-Using template \$_SDFF_PP0_ for cells of type $_SDFF_PP0_.
-Using template \$_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
-Using template \$_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+7.39.2. Continuing TECHMAP pass.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
 No more expansions possible.
-<suppressed ~50 debug messages>
+<suppressed ~101 debug messages>
 
-6.21. Executing OPT_EXPR pass (perform const folding).
+7.40. Executing TECHMAP pass (map to technology primitives).
+
+7.40.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_latch.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_latch.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Successfully finished Verilog frontend.
+
+7.40.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~8 debug messages>
+
+7.41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
+<suppressed ~1 debug messages>
+
+7.42. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+7.43. Executing SORT pass.
+
+7.44. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+7.45. Executing ABC9 pass.
+
+7.45.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.45.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.45.3. Executing PROC pass (convert processes to netlists).
+
+7.45.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1064$proc$2060'.
+Cleaned up 1 empty switch.
+
+7.45.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.45.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+7.45.3.4. Executing PROC_INIT pass (extract init attributes).
+
+7.45.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.45.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+7.45.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1064$proc$2060'.
+
+7.45.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1064$proc$2060'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1064$proc$2060'.
+
+7.45.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+7.45.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.45.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_sim.v:1064$proc$2060'.
+Cleaned up 0 empty switches.
+
+7.45.4. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module nes_driver.
+Found 0 SCCs.
+
+7.45.5. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.45.6. Executing TECHMAP pass (map to technology primitives).
+
+7.45.6.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.45.6.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~231 debug messages>
+
+7.45.7. Executing OPT pass (performing simple optimizations).
+
+7.45.7.1. Executing OPT_EXPR pass (perform const folding).
+
+7.45.7.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+7.45.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+7.45.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+7.45.7.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+7.45.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.45.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+7.45.7.8. Executing OPT_EXPR pass (perform const folding).
+
+7.45.7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7.45.8. Executing TECHMAP pass (map to technology primitives).
+
+7.45.8.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+7.45.8.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+7.45.9. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Replacing existing blackbox module `$__ABC9_DELAY' at /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v:2.1-7.10.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Replacing existing blackbox module `$__ABC9_BARRIER' at /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v:10.1-14.10.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Replacing existing blackbox module `$__ABC9_SCC_BREAKER' at /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v:16.1-18.10.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Replacing existing module `$__DFF_N__$abc9_flop' at /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v:21.1-27.10.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Replacing existing module `$__DFF_P__$abc9_flop' at /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_model.v:30.1-36.10.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+7.45.10. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~205 debug messages>
+
+7.45.11. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.45.12. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+7.45.13. Executing TECHMAP pass (map to technology primitives).
+
+7.45.13.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.45.13.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~240 debug messages>
+
+7.45.14. Executing OPT pass (performing simple optimizations).
+
+7.45.14.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module nes_driver.
 
-6.22. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+7.45.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 14 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
 
-6.23. Executing ABC pass (technology mapping using ABC).
+7.45.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nes_driver..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
 
-6.23.1. Extracting gate netlist of module `\nes_driver' to `<abc-temp-dir>/input.blif'..
-Extracted 121 gates and 151 wires to a netlist network with 29 inputs and 44 outputs.
+7.45.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nes_driver.
+Performed a total of 0 changes.
 
-6.23.1.1. Executing ABC.
+7.45.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 14 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
+
+7.45.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.45.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+7.45.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
+
+7.45.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.45.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nes_driver..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.45.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nes_driver.
+Performed a total of 0 changes.
+
+7.45.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nes_driver'.
+Computing hashes of 14 cells of `\nes_driver'.
+Finding duplicate cells in `\nes_driver'.
+Removed a total of 0 cells.
+
+7.45.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.45.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nes_driver..
+
+7.45.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nes_driver.
+
+7.45.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.45.15. Executing AIGMAP pass (map logic to AIG).
+Module nes_driver: replaced 161 cells with 772 new cells, skipped 475 cells.
+  replaced 4 cell types:
+      36 $_MUX_
+       4 $_ORNOT_
+     113 $_OR_
+       8 $_XOR_
+  not replaced 13 cell types:
+      41 $_AND_
+      70 $_NOT_
+       5 $scopeinfo
+       1 DFF
+       4 IBUF
+      16 DFFE
+      19 DFFSE
+      13 DFFR
+      29 DFFRE
+      12 OBUF
+      62 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
+      78 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
+     125 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
+
+7.45.15.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.45.15.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+7.45.15.3. Executing XAIGER2 backend.
+<suppressed ~369 debug messages>
+Extracted 683 AND gates and 0 wires from module `nes_driver' to a netlist network with 425 inputs and 760 outputs.
+
+7.45.15.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+7.45.15.5. Executing ABC9.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
-ABC: ABC command line: "source <abc-temp-dir>/abc.script".
-ABC: 
-ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
-ABC: + strash 
-ABC: + &get -n 
-ABC: + &fraig -x 
-ABC: + &put 
-ABC: + scorr 
-ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
-ABC: + dc2 
-ABC: + dretime 
-ABC: + strash 
-ABC: + dch -f 
-ABC: + if 
-ABC: + mfs2 
-ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =     98/    309  and =     237  lev =    9 (0.69)  mem = 0.02 MB  box = 265  bb = 203
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =     98/    309  and =     286  lev =    9 (0.70)  mem = 0.02 MB  ch =   36  box = 257  bb = 203
+ABC: cst =       0  cls =     30  lit =      36  unused =     629  proof =     0
+ABC: + &if -W 500 -v 
+ABC: K = 8. Memory (bytes): Truth =    0. Cut =   80. Obj =  160. Set =  816. CutMin = no
+ABC: Node =     286.  Ch =    30.  Total mem =    0.24 MB. Peak cut mem =    0.02 MB.
+ABC: P:  Del = 5040.00.  Ar =     334.0.  Edge =      274.  Cut =     3117.  T =     0.00 sec
+ABC: P:  Del = 5040.00.  Ar =     334.0.  Edge =      274.  Cut =     3108.  T =     0.00 sec
+ABC: P:  Del = 5040.00.  Ar =     331.0.  Edge =      287.  Cut =     4751.  T =     0.00 sec
+ABC: F:  Del = 5040.00.  Ar =     168.0.  Edge =      281.  Cut =     3050.  T =     0.00 sec
+ABC: A:  Del = 5040.00.  Ar =     149.0.  Edge =      263.  Cut =     2592.  T =     0.00 sec
+ABC: A:  Del = 5040.00.  Ar =     149.0.  Edge =      263.  Cut =     2512.  T =     0.00 sec
+ABC: Total time =     0.01 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =     98/    309  and =     235  lev =   10 (0.72)  mem = 0.02 MB  box = 257  bb = 203
+ABC: Mapping (K=8)  :  lut =     63  edge =     254  lev =    3 (0.31)  levB =   17  mem = 0.01 MB
+ABC: LUT = 63 : 2=15 23.8 %  3=8 12.7 %  4=16 25.4 %  5=15 23.8 %  6=4 6.3 %  7=3 4.8 %  8=2 3.2 %  Ave = 4.03
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify 
+ABC: Networks are equivalent.  Time =     0.02 sec
+ABC: + time 
+ABC: elapse: 0.06 seconds, total: 0.06 seconds
 
-6.23.1.2. Re-integrating ABC results.
-ABC RESULTS:              $lut cells:       51
-ABC RESULTS:        internal signals:       78
+7.45.15.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 326 unused cells and 1369 unused wires.
+
+7.45.15.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:       77
+ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:       54
 ABC RESULTS:           input signals:       29
-ABC RESULTS:          output signals:       44
+ABC RESULTS:          output signals:        5
+<suppressed ~415 debug messages>
 Removing temp directory.
-Removed 0 unused cells and 288 unused wires.
 
-6.24. Executing TECHMAP pass (map to technology primitives).
+7.45.16. Executing TECHMAP pass (map to technology primitives).
 
-6.24.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/gowin/cells_map.v
-Parsing Verilog input from `/usr/bin/../share/yosys/gowin/cells_map.v' to AST representation.
-Generating RTLIL representation for module `\$_DFF_N_'.
-Generating RTLIL representation for module `\$_DFF_P_'.
-Generating RTLIL representation for module `\$_DFFE_PP_'.
-Generating RTLIL representation for module `\$_DFFE_NP_'.
-Generating RTLIL representation for module `\$_SDFF_PP0_'.
-Generating RTLIL representation for module `\$_SDFF_NP0_'.
-Generating RTLIL representation for module `\$_SDFFE_PP0P_'.
-Generating RTLIL representation for module `\$_SDFFE_NP0P_'.
-Generating RTLIL representation for module `\$_SDFF_PP1_'.
-Generating RTLIL representation for module `\$_SDFF_NP1_'.
-Generating RTLIL representation for module `\$_SDFFE_PP1P_'.
-Generating RTLIL representation for module `\$_SDFFE_NP1P_'.
-Generating RTLIL representation for module `\$_DFF_PP1_'.
-Generating RTLIL representation for module `\$_DFF_NP1_'.
-Generating RTLIL representation for module `\$_DFF_PP0_'.
-Generating RTLIL representation for module `\$_DFF_NP0_'.
-Generating RTLIL representation for module `\$_DFFE_PP1P_'.
-Generating RTLIL representation for module `\$_DFFE_NP1P_'.
-Generating RTLIL representation for module `\$_DFFE_PP0P_'.
-Generating RTLIL representation for module `\$_DFFE_NP0P_'.
-Generating RTLIL representation for module `\$lut'.
+7.45.16.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
 Successfully finished Verilog frontend.
 
-6.24.2. Continuing TECHMAP pass.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
-Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8\$lut for cells of type $lut.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010011 for cells of type $lut.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
-Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8\$lut for cells of type $lut.
-Using template $paramod$9e397ebe328dd6e99655d7894c835c6e05d9ca3f\$lut for cells of type $lut.
-Using template $paramod$6e238df02989b317f10820a22773676e71120644\$lut for cells of type $lut.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00011100 for cells of type $lut.
-Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b\$lut for cells of type $lut.
-Using template $paramod$dc8e7446a31c93ee11a5336cb7bf1cebac8a2bdf\$lut for cells of type $lut.
-Using template $paramod$0f52647588235a7349ddd3f3432c9ac1e33ad9e1\$lut for cells of type $lut.
-Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
-Using template $paramod$fd9504df0d9ce29ad288b31631d8d0d7cbaef7e2\$lut for cells of type $lut.
-Using template $paramod$f64d1f24004b06167f453d50b96613ac19a87e13\$lut for cells of type $lut.
-Using template $paramod$a2b4ddfa3906001b2ef9f2414d79c3048f2a3a6e\$lut for cells of type $lut.
-Using template $paramod$5754787260a6d9371bd532954fc01a3012794551\$lut for cells of type $lut.
-Using template $paramod$61bc98ece8c76bffd4acdf40e5f231340cba90fc\$lut for cells of type $lut.
-Using template $paramod$692927e279b3d5c42ee4aacb287247c0b34943ed\$lut for cells of type $lut.
-Using template $paramod$26de353a3d1f369824bb97951e97263b7129de75\$lut for cells of type $lut.
-Using template $paramod$a964f8ed466638f11766930007624f9261481a37\$lut for cells of type $lut.
-Using template $paramod$013ab4f03ba1bc9a50fc9e0b7edbadf716fde119\$lut for cells of type $lut.
-Using template $paramod$bf0d0292861bdee659ef5cbc5e58b330ac5871f9\$lut for cells of type $lut.
-Using template $paramod$fe2ccc9771c7f3621af3392ea69c0322e13310d4\$lut for cells of type $lut.
-Using template $paramod$9664483609d9e726df9697364de1aad825ad3979\$lut for cells of type $lut.
-Using template $paramod$a86065a7e9fa1cf963f48c861b0aa8690c5585f3\$lut for cells of type $lut.
-Using template $paramod$8b2122b6432b98b11bd6aa038af92699addad7f2\$lut for cells of type $lut.
+7.45.16.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
 No more expansions possible.
-<suppressed ~446 debug messages>
+<suppressed ~61 debug messages>
+Removed 10 unused cells and 1153 unused wires.
 
-6.25. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+7.46. Executing TECHMAP pass (map to technology primitives).
+
+7.46.1. Executing Verilog-2005 frontend: /home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v
+Parsing Verilog input from `/home/jusaavedrar/oss-cad-suite/lib/../share/yosys/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+7.46.2. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$251994398653c4cf8de320f1e306e535d5d2d624$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$d6ca727e39f31d51d29072e0f33aa09c65e37336$lut for cells of type $lut.
+Using template $paramod$a5516fc31d1e552de2435200bb732b4d4ad63a9c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010011 for cells of type $lut.
+Using template $paramod$20f3f4b8e32f8a8b038b0056872dc94926194798$lut for cells of type $lut.
+Using template $paramod$150b2f838fe00b2f5ddab424906f55aa8f6d96e1$lut for cells of type $lut.
+Using template $paramod$fecea170470d6a095274d13571a2ae140c5b765c$lut for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f$lut for cells of type $lut.
+Using template $paramod$1b873c565bfe901a0c247d1abc424fc0206fd367$lut for cells of type $lut.
+Using template $paramod$71d09d8354f5555fb54ab0bd4f3934a22c793990$lut for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$eba7de026ff587370e320127e266317dae097a89$lut for cells of type $lut.
+Using template $paramod$d959a67b540d64fbe6b84d4646bae6f46f384e26$lut for cells of type $lut.
+Using template $paramod$2d3fb3156e640c2f9735545a95661138dbe4bb55$lut for cells of type $lut.
+Using template $paramod$f7bbfeaf002bebcba2777d5e1d948a8b066937c3$lut for cells of type $lut.
+Using template $paramod$26ca494a605848c229a4088b067821532b3bb80c$lut for cells of type $lut.
+Using template $paramod$7db7c634357bb53842db0161dbf3432ba605ef0e$lut for cells of type $lut.
+Using template $paramod$fe2d53029fa768fac2b9669778fa461abfd925bb$lut for cells of type $lut.
+Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
+Using template $paramod$ed07801c2312ca2fca2286edd0b33d5740d9b8c6$lut for cells of type $lut.
+Using template $paramod$e7f59d6884257566e4bafde778dcd2bb98ab952b$lut for cells of type $lut.
+Using template $paramod$2645ed3928f2726e8ccb403cb23252de43b617d7$lut for cells of type $lut.
+Using template $paramod$59e705d9891d88e2c9da6ff5a556cfc5d5ffa61d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$bbb10333e84a7e80f65e1494ebbfbf3f28568fcd$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111111 for cells of type $lut.
+Using template $paramod$784f4711405f84982df518be1f8d295ab4d5b427$lut for cells of type $lut.
+Using template $paramod$a18f2f4c73aed4a02220b3833329a6669b45eda6$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$eb01f637a672cf308f7155156d1845297732182e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100110 for cells of type $lut.
+Using template $paramod$aec29e65747fba2d985856c319011bc7ed0e1ec2$lut for cells of type $lut.
+Using template $paramod$02a84e953c934e9642efdb93d82c4cd5e0545198$lut for cells of type $lut.
+Using template $paramod$d31e092aa934f9e9b0460a295b397eefb6294bce$lut for cells of type $lut.
+Using template $paramod$74fb8133ed3b6b01341823198daa0f1715d1a2d9$lut for cells of type $lut.
+Using template $paramod$a15fd389a2f54cb7b94707b25934d226e68d9e2e$lut for cells of type $lut.
+Using template $paramod$e005acecda68177c908863d63204d7f7f9a6b574$lut for cells of type $lut.
+Using template $paramod$86e4ac392b89fc0cba75f5d7a03d15d56a120fdd$lut for cells of type $lut.
+Using template $paramod$9664483609d9e726df9697364de1aad825ad3979$lut for cells of type $lut.
+Using template $paramod$4b00f1777a3dccaab51c451231278ebd9950df81$lut for cells of type $lut.
+Using template $paramod$a16768846441f4ebc9ae4d45c2aee109b251bb5b$lut for cells of type $lut.
+Using template $paramod$5c6e3b6c1bc0469cb7edb0f89d387f8cb773b9ee$lut for cells of type $lut.
+Using template $paramod$1735ab9678813945ca5f6989836bbbe945479f72$lut for cells of type $lut.
+Using template $paramod$108912d386ceb541d481a4055287ac0e447650f7$lut for cells of type $lut.
+Using template $paramod$8461a38da2644081983cd5b082d7f6c55a8dc5b7$lut for cells of type $lut.
+Using template $paramod$e053ab3ceb341893beee1c8a324a8446fb734b17$lut for cells of type $lut.
+Using template $paramod$64ddb66d90973b1ca457b72af7e175fbaf239dae$lut for cells of type $lut.
+Using template $paramod$b1ea36f6fae72ea049b887b99ded4eea1420e052$lut for cells of type $lut.
+Using template $paramod$d1035ed22e7d6fb3eac66de4b8cbc9b3dafe4145$lut for cells of type $lut.
+Using template $paramod$91818cf25cce867611c1e134994501d20a49cfe2$lut for cells of type $lut.
+Using template $paramod$af5500fced443648c3ed9d706609a0db8fc409de$lut for cells of type $lut.
+Using template $paramod$f7a0bb1974c16bd3189a1b7eed818ae621ada6d8$lut for cells of type $lut.
+Using template $paramod$834a583916c5c40206fc96662d14987d8243b238$lut for cells of type $lut.
+Using template $paramod$bf0d0292861bdee659ef5cbc5e58b330ac5871f9$lut for cells of type $lut.
+Using template $paramod$1105389d7dd9bb30649af81306ba16328e2f6e49$lut for cells of type $lut.
+Using template $paramod$0c68694ad985ff128824a7f68f070a29cf1248a8$lut for cells of type $lut.
+Using template $paramod$2acc56796dae1e7bbd8d34441a24f749523f3d30$lut for cells of type $lut.
+Using template $paramod$85185c21693979a4a8aed0e39b9a280afa41b15e$lut for cells of type $lut.
+Using template $paramod$f7defcd573066404c868253de2933d1a602e19fd$lut for cells of type $lut.
+Using template $paramod$8ae9bfe3e43e24516d5725efea8f3acc1c135724$lut for cells of type $lut.
+Using template $paramod$0983c26432ee5f338d2a1d71ff3fc97bb478890c$lut for cells of type $lut.
+Using template $paramod$97edc9599b0f4f29ff7c995777d84eb63c95811f$lut for cells of type $lut.
+Using template $paramod$16b123d2aef913f5c8e8bc85df934214541fcbd0$lut for cells of type $lut.
+Using template $paramod$59f99f8d97debbe4cfbfab26f697576028632af8$lut for cells of type $lut.
+Using template $paramod$1f1e8436ef1ad14c1e58dad0775b0add26a5ff5c$lut for cells of type $lut.
+Using template $paramod$26ea2621c265ef9baac37a568c33fd698703b3bc$lut for cells of type $lut.
+Using template $paramod$b6a05bce71fc6ccc53c3cf0de68990fa978c2829$lut for cells of type $lut.
+Using template $paramod$cc6f168b93470fcc711df6312603d46c5e4b0e07$lut for cells of type $lut.
+Using template $paramod$f127c45fa2ab960aaa616eb011ea9002e54bc190$lut for cells of type $lut.
+Using template $paramod$f076961b89f8f6554aa12b9fdf31e079becec60a$lut for cells of type $lut.
+Using template $paramod$f804160aded9271e6ad4c148aa9779872ea8cf3b$lut for cells of type $lut.
+Using template $paramod$56bfb9c7bc4e9d036b2c8ade273bc395ad3f1805$lut for cells of type $lut.
+Using template $paramod$7f3617f4b24dd2e899782b88617aab9578e70e0f$lut for cells of type $lut.
+Using template $paramod$2639664ee9b791611ab0e6d862f72d74cce55d3e$lut for cells of type $lut.
+Using template $paramod$06485a22960a9d330b1b8e734062fa7e656ebb5d$lut for cells of type $lut.
+Using template $paramod$0ed4736b1191795b6e8974125fad0ebba3bd2971$lut for cells of type $lut.
+Using template $paramod$61bc98ece8c76bffd4acdf40e5f231340cba90fc$lut for cells of type $lut.
+Using template $paramod$30898eb0bc86cab2371acd5c5984a4d2c4690cf9$lut for cells of type $lut.
+Using template $paramod$ec908c4cfdc7cd632cf4eaef4d0cd35b276b3df0$lut for cells of type $lut.
+Using template $paramod$5c7abcb51f1e4e50d63b8f4f34325667b465dc02$lut for cells of type $lut.
+Using template $paramod$f41c8740a24d95eb4dccd70b7cbc8371a583b1f0$lut for cells of type $lut.
+Using template $paramod$58e5657b4909bfa0f724ceceaaacb34510673702$lut for cells of type $lut.
+Using template $paramod$1c29bc968af664fbb34ee9591dd34ee29d66c0e8$lut for cells of type $lut.
+Using template $paramod$b19846ef51b9964dadba1ada32fb04c74dad7903$lut for cells of type $lut.
+Using template $paramod$19e13b907cd00217266218d7b3d19afa8296a46c$lut for cells of type $lut.
+Using template $paramod$b57d15827329ca27c905e5b72e5d2ab0cbf23d4b$lut for cells of type $lut.
+Using template $paramod$1de607c906d8774d89af22afbb1942e74f8b18bb$lut for cells of type $lut.
+Using template $paramod$32c709e134ade0a6e7fa85c57e75df6a580510ac$lut for cells of type $lut.
+Using template $paramod$1fc24f04c9d167ae205e81437168472c81ec935a$lut for cells of type $lut.
+Using template $paramod$13c37b3451803efee998a7caca8dd42631c5fbc4$lut for cells of type $lut.
+Using template $paramod$9860859c065cdba53450984813d75036f670492e$lut for cells of type $lut.
+Using template $paramod$53f12c95ac336b34337beace0e085d789dff2029$lut for cells of type $lut.
+Using template $paramod$6538a0cc1cb4735c85844288da470623605e12b8$lut for cells of type $lut.
+Using template $paramod$91155ba6fe8dd64ab08026ed7c7af7fd09871b70$lut for cells of type $lut.
+Using template $paramod$c7e481a00667b201cc0b59350d800a09ce2d1527$lut for cells of type $lut.
+Using template $paramod$fe2ccc9771c7f3621af3392ea69c0322e13310d4$lut for cells of type $lut.
+Using template $paramod$014dc48457f7cf6bdcc4379a0c916a02eb6546a9$lut for cells of type $lut.
+Using template $paramod$15e465e947aa87c07d3af9c64951debe4d4f6075$lut for cells of type $lut.
+Using template $paramod$d7def294882427bcf532f9b85e72c58ecdb0733a$lut for cells of type $lut.
+Using template $paramod$ace201f33bd2bd01787a4be3a7f07491ef80a146$lut for cells of type $lut.
+Using template $paramod$cc32a05866f608aca38637d6c7ba9e5d077e8484$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1500 debug messages>
+
+7.47. Executing OPT_LUT_INS pass (discard unused LUT inputs).
 Optimizing LUTs in nes_driver.
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1283.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
-  Optimizing lut $abc$1279$auto$blifparse.cc:525:parse_blif$1288.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o155.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o418.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6714$lut$aiger6713$583.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o409.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger6713$527.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o183.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$496.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o418.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$583.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$422.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$583.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o409.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6725.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$6714$lut$aiger6713$617.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger$o302.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$527.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger6713$444.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$583.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$601.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6722.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6721.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$6720.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger$o409.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger$o418.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$6714$lut$aiger6713$583.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger$o155.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o155.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o418.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger$o305.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$560.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger6713$544.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger6713$583.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger6713$527.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger6713$508.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$6714$lut$aiger$o293.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$6714$lut$aiger6713$500.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$6714$lut$aiger6713$492.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$6714$lut$aiger$o311.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
 
-6.26. Executing SETUNDEF pass (replace undef values with defined constants).
+7.48. Executing HILOMAP pass (mapping to constant drivers).
+Removed 0 unused cells and 496 unused wires.
 
-6.27. Executing HILOMAP pass (mapping to constant drivers).
-Removed 0 unused cells and 150 unused wires.
+7.49. Executing AUTONAME pass.
+Renamed 700 objects in module nes_driver.
+<suppressed ~700 debug messages>
 
-6.28. Executing AUTONAME pass.
-Renamed 865 objects in module nes_driver (21 iterations).
-<suppressed ~191 debug messages>
+7.50. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `nes_driver'. Setting top module to nes_driver.
 
-6.29. Executing HIERARCHY pass (managing design hierarchy).
-
-6.29.1. Analyzing design hierarchy..
+7.50.1. Analyzing design hierarchy..
 Top module:  \nes_driver
 
-6.29.2. Analyzing design hierarchy..
+7.50.2. Analyzing design hierarchy..
 Top module:  \nes_driver
 Removed 0 unused modules.
 
-6.30. Printing statistics.
+7.51. Printing statistics.
 
 === nes_driver ===
 
-   Number of wires:                108
-   Number of wire bits:            196
-   Number of public wires:         108
-   Number of public wire bits:     196
-   Number of memories:               0
-   Number of memory bits:            0
-   Number of processes:              0
-   Number of cells:                131
-     ALU                            15
-     DFFR                           12
-     DFFRE                           7
-     DFFSE                           8
-     GND                             1
-     IBUF                            4
-     LUT1                           38
-     LUT3                            8
-     LUT4                           10
-     MUX2_LUT5                       9
-     MUX2_LUT6                       4
-     MUX2_LUT7                       2
-     MUX2_LUT8                       1
-     OBUF                           11
-     VCC                             1
+        +----------Local Count, excluding submodules.
+        | 
+      345 wires
+      486 wire bits
+      345 public wires
+      486 public wire bits
+        9 ports
+       16 port bits
+      257 cells
+        5   $scopeinfo
+        1   GND
+        4   IBUF
+       66   LUT1
+       24   LUT2
+       22   LUT3
+       44   LUT4
+       51   MUX2_LUT5
+       18   MUX2_LUT6
+        7   MUX2_LUT7
+        2   MUX2_LUT8
+       12   OBUF
+        1   VCC
+      132 submodules
+       54   ALU
+        1   DFF
+       16   DFFE
+       13   DFFR
+       29   DFFRE
+       19   DFFSE
 
-6.31. Executing CHECK pass (checking for obvious problems).
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      257 nes_driver
+
+        +----------Count including submodules.
+        | 
+      345 wires
+      486 wire bits
+      345 public wires
+      486 public wire bits
+        9 ports
+       16 port bits
+        - memories
+        - memory bits
+        - processes
+      257 cells
+        5   $scopeinfo
+        1   GND
+        4   IBUF
+       66   LUT1
+       24   LUT2
+       22   LUT3
+       44   LUT4
+       51   MUX2_LUT5
+       18   MUX2_LUT6
+        7   MUX2_LUT7
+        2   MUX2_LUT8
+       12   OBUF
+        1   VCC
+      132 submodules
+       54   ALU
+        1   DFF
+       16   DFFE
+       13   DFFR
+       29   DFFRE
+       19   DFFSE
+
+7.52. Executing CHECK pass (checking for obvious problems).
 Checking module nes_driver...
 Found and reported 0 problems.
 
-7. Executing JSON backend.
+8. Executing JSON backend.
 
-Warnings: 2 unique messages, 2 total
-End of script. Logfile hash: 061b8095cf, CPU: user 0.41s system 0.02s, MEM: 24.51 MB peak
-Yosys 0.33 (git sha1 2584903a060)
-Time spent: 19% 20x read_verilog (0 sec), 18% 1x abc (0 sec), ...
+End of script. Logfile hash: 377c2fe5aa, time: 1.06s, user: 0.59s, system: 0.39s, MEM: 44.06 MB peak
+Yosys 0.71+34 (git sha1 e419c4eef, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 21% 1x synth_gowin (0 sec), 14% 36x read_verilog (0 sec), ...

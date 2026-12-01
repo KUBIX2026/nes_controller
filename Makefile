@@ -5,7 +5,7 @@ TB     = tb
 
 # Modulos del driver (los mismos bloques del diagrama)
 OBJS   = $(SRC)/nes_timer.v $(SRC)/nes_bit_counter.v $(SRC)/nes_shift_reg.v \
-         $(SRC)/nes_fsm.v $(SRC)/nes_driver.v
+         $(SRC)/nes_fsm.v $(SRC)/nes_notify.v $(SRC)/nes_driver.v
 
 # Tang Nano 9K
 DEVICE = GW1NR-LV9QN88PC6/I5
@@ -62,7 +62,7 @@ check_tools:
 	@echo "Herramientas OK"
 synth: $(OBJS)
 	yosys -v3 -l synth.log -p 'synth_gowin -top $(TOP); delete t:$$scopeinfo; write_json $(TOP).json' $(OBJS)
-pnr:  synth
+pnr: check_tools synth
 	$(PNR)
 bitstream: pnr
 	gowin_pack -d $(FAMILY) -o $(TOP).fs $(TOP)_pnr.json
