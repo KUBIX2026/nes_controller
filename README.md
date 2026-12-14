@@ -57,30 +57,6 @@ Donde clock es el cable de color blanco, Data de color café, la alimentación c
 
 
 
-
-
-
-## 4. Protocolo de comunicación
-
-Cada **16,6 ms** (60 Hz) se repite esta secuencia:
-
-![Protocolo de comunicaciones](img/protocolo_comunicaciones.png)
-
-1. El master sube **LATCH** durante **12 µs**. El mando "congela" los botones.
-2. Al bajar LATCH, espera 6 µs y lee DATA, que muestra el primer bit: el botón **A**.
-3. El master envía **7 pulsos de CLOCK** (6 µs en alto y 6 µs en bajo). Después de cada pulso lee el siguiente botón.
-4. Con los 8 bits leídos, espera hasta completar los 16,6 ms y repite.
-
-**Lógica negativa:** un botón presionado vale `0` y uno suelto vale `1`. Por eso cada bit pasa por una compuerta NOT al llegar a la FPGA. Ejemplo con Start presionado:
-
-![Ejemplo con Start presionado](img/protocolo_coms_ej.png)
-
-## 5. Especificaciones eléctricas
-
-- Comunicación serie, síncrona y unidireccional.
-- La FPGA controla LATCH y CLOCK, y recibe DATA.
-- Niveles TTL / LVTTL (5 V o 3,3 V): nivel bajo con $V_{IL} < 0{,}8\ \text{V}$ y nivel alto con $V_{IH} > 2{,}0\ \text{V}$.
-
 ## 6. Diseño interno
 
 El módulo [`nes_controller.v`](docs/testbench_1/nes_controller.v) contiene una máquina de estados que genera LATCH y CLOCK, lee DATA y entrega el byte de botones. 
