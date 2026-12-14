@@ -57,58 +57,6 @@ Donde clock es el cable de color blanco, Data de color café, la alimentación c
 
 
 
-clock e blanco 
-data es cafe
-5V es rojo
-latch azul
-GND amarillo
-
-
-
-
-
-
-
-
-
-## 1. Visión general
-
-El mando se comunica con el SoC por un bus serie síncrono de solo lectura, con un modelo maestro-esclavo:
-
-- **Master (maestro):** el módulo de la FPGA. Genera LATCH y CLOCK, y lee DATA.
-- **Slave (esclavo):** el mando físico de la NES. Responde a cada pulso que recibe.
-
-```mermaid
-flowchart LR
-    MANDO["Mando NES"] -- "DATA" --> FPGA["nes_controller<br/>(FPGA)"]
-    FPGA -- "LATCH, CLOCK" --> MANDO
-    FPGA -- "byte de botones" --> CPU["CPU FemtoRV32"]
-```
-
-El mando envía **un byte** (8 botones), bit a bit, por la línea DATA.
-
-## 2. Pines del mando
-
-Pines del conector del mando
-
-| Pin del mando | Señal | Dirección (desde la FPGA) |
-|:-:|---|---|
-| 1 | GND | Tierra |
-| 2 | `nes_clk` (CLOCK) | Salida |
-| 3 | `nes_latch` (LATCH) | Salida |
-| 4 | `nes_data` (DATA) | Entrada | 
-| 7 | VCC | Alimentación (5 V) |
-
-Los pines 5 y 6 del mando no están conectados.
-
-
-> **Ojo con el voltaje:** el mando funciona a 5 V y los pines de la FPGA aceptan máximo 3,3 V. 
-
-## 3. Cómo funciona el mando
-
-Cada botón del control corresponde a una entrada digital del registro de desplazamiento. La consola NES envía un pulso de sincronización (latch) a 60 Hz, que entra por el pin 9 del chip y le permite registrar el estado de los 8 botones. Luego, cada pulso de reloj (clock), que entra por el pin 10, hace que el registro transmita esta información en serie, un botón por pulso, por el pin 3 (Q8 o Data). Finalmente, la consola lee los datos, identifica qué botones están presionados y utiliza esta información para ejecutar las acciones correspondientes en el juego.
-
-![Esquema interno del mando](img/Interno_nes.png)
 
 
 
@@ -162,44 +110,6 @@ Al interior del bloque principal,
 
 ![Diagrama de flujo](DiagramaNES.drawio.png)
 
-### 6.3 Máquina de control
-
-![Máquina de control del lector NES](img/maquina_control.drawio.png)
-
-| Estado | Qué hace | Pasa al siguiente cuando |
-|---|---|---|
-| `IDLE` | Espera con LATCH y CLOCK en 0 | Pasan 16,6 ms |
-| `LATCH` | Pone LATCH en 1 | Pasan 12 µs |
-| `WAIT` | Baja LATCH y lee el bit A | Pasan 6 µs |
-| `CLK_HIGH` | Pone CLOCK en 1 | Pasan 6 µs |
-| `CLK_LOW` | Pone CLOCK en 0 y lee el siguiente bit | Pasan 6 µs. Si faltan bits vuelve a `CLK_HIGH`; si ya leyó los 8 pasa a `DONE` |
-| `DONE` | Copia el byte a `buttons` | Siempre vuelve a `IDLE` |
-
-### 6.4 Integración con el resto de la consola
-
-![Integración del control NES en la consola](img/integracion_consolanes.drawio.png)
-
-Este diagrama muestra el camino que recorre una pulsación, desde que el jugador toca un botón hasta que el personaje se mueve en pantalla. Nuestro módulo, `perip_nes`, es la caja verde. 
-
-Dentro de la FPGA hay un pequeño sistema (SoC) donde viven la CPU y varios periféricos. Todos se comunican por un mismo bus compartido, el **Bus CSR**. Cada periférico tiene su propia dirección. La del control NES es `0x450000`.
-
-1. **El mando y `perip_nes` se comunican.** `perip_nes` envía al mando las señales `LATCH` y `CLOCK`, y el mando responde por `DATA` con el estado de cada botón, uno por uno.
-2. **`perip_nes` arma un byte.** Junta los 8 botones en un solo número, donde cada bit es un botón (`1` = presionado). 
-3. **La CPU lee ese byte por el bus.** El firmware en C lee los botones en `0x450000`.
-4. **La CPU decide qué hacer y dibuja.** Según los botones, el juego mueve al personaje y escribe el nuevo dibujo en el Display (`0x480000`).
-5. **El Display lo muestra en el Panel LED.**
-
-En resumen, `perip_nes` es el "traductor" entre el mando y la CPU. Convierte las señales eléctricas del mando en un número que el programa puede leer, así que el resto de la consola no necesita conocer el protocolo del mando.
-
-El control se usa en varios momentos del juego, como se ve en el [diagrama general](img/diagrama_general.drawio.png): selección de juego, verificación del periférico, tutorial y ejecución del juego. En la [lógica de juegos](img/diagrama_logica_juegos.drawio.png), Start alterna la pausa y Select vuelve al menú.
-
-## 7. Interfaz con la CPU
-
-| Dirección | Registro | Descripción |
-|---|---|---|
-| `0x450000` | Botones | Un byte: `1` = botón presionado |
-| `0x450008` | Dato Listo | Indica que hay un byte nuevo |
-
 | Botón | Bit | Máscara |
 |---|:-:|:-:|
 | A | 0 | `0x01` |
@@ -210,8 +120,6 @@ El control se usa en varios momentos del juego, como se ve en el [diagrama gener
 | Abajo | 5 | `0x20` |
 | Izquierda | 6 | `0x40` |
 | Derecha | 7 | `0x80` |
-
-Ejemplo: con solo Start presionado el byte vale `0x08`. 
 
 ## 8. Verificación
 
