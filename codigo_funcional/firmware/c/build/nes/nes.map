@@ -1,0 +1,103 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/nes/ps2_start.o
+ .data          0x00000000        0x0 build/nes/ps2_start.o
+ .bss           0x00000000        0x0 build/nes/ps2_start.o
+ .riscv.attributes
+                0x00000000       0x1a build/nes/ps2_start.o
+ .text          0x00000000        0x0 build/nes/test_nes.o
+ .data          0x00000000        0x0 build/nes/test_nes.o
+ .bss           0x00000000        0x0 build/nes/test_nes.o
+ .comment       0x00000000       0x23 build/nes/test_nes.o
+ .riscv.attributes
+                0x00000000       0x1c build/nes/test_nes.o
+ .text          0x00000000        0x0 build/nes/hwnes.o
+ .data          0x00000000        0x0 build/nes/hwnes.o
+ .bss           0x00000000        0x0 build/nes/hwnes.o
+ .text.hw_nes_read
+                0x00000000       0x14 build/nes/hwnes.o
+ .text.hw_nes_write
+                0x00000000       0x14 build/nes/hwnes.o
+ .text.hw_nes_done
+                0x00000000       0x10 build/nes/hwnes.o
+ .comment       0x00000000       0x23 build/nes/hwnes.o
+ .riscv.attributes
+                0x00000000       0x1c build/nes/hwnes.o
+ .text          0x00000000        0x0 build/nes/print.o
+ .data          0x00000000        0x0 build/nes/print.o
+ .bss           0x00000000        0x0 build/nes/print.o
+ .text.puts     0x00000000       0x2c build/nes/print.o
+ .text.print_dec
+                0x00000000       0xa0 build/nes/print.o
+ .rodata.print_hex_digits.str1.4
+                0x00000000       0x11 build/nes/print.o
+ .text.print_hex_digits
+                0x00000000       0x64 build/nes/print.o
+ .text.print_hex
+                0x00000000        0xc build/nes/print.o
+ .comment       0x00000000       0x23 build/nes/print.o
+ .riscv.attributes
+                0x00000000       0x1c build/nes/print.o
+ .data          0x00000000        0x0 build/nes/uart.o
+ .bss           0x00000000        0x0 build/nes/uart.o
+ .riscv.attributes
+                0x00000000       0x1a build/nes/uart.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+BRAM             0x00000000         0x00001000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.text           0x00000000      0x2c8
+ *(.text.start)
+ .text.start    0x00000000       0x34 build/nes/ps2_start.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text.startup.main
+                0x00000034      0x174 build/nes/test_nes.o
+                0x00000034                main
+ .text.hw_nes_buttons
+                0x000001a8       0x10 build/nes/hwnes.o
+                0x000001a8                hw_nes_buttons
+ .text.print_string
+                0x000001b8       0x38 build/nes/print.o
+                0x000001b8                print_string
+ .text          0x000001f0       0x58 build/nes/uart.o
+                0x000001f0                putchar
+                0x00000218                getchar
+ *(.rodata .rodata.* .srodata .srodata.*)
+ .rodata.main.str1.4
+                0x00000248       0x80 build/nes/test_nes.o
+
+.rela.dyn       0x000002c8        0x0
+ .rela.text.start
+                0x000002c8        0x0 build/nes/ps2_start.o
+
+.data           0x000002c8        0x0
+                0x000002c8                        . = ALIGN (0x4)
+ *(.data .data.* .sdata .sdata.*)
+
+.bss            0x000002c8        0x0
+                0x000002c8                        . = ALIGN (0x4)
+                0x000002c8                        __bss_start = .
+ *(.bss .bss.* .sbss .sbss.*)
+ *(COMMON)
+                0x000002c8                        . = ALIGN (0x4)
+                0x000002c8                        __bss_end = .
+                0x00000001                        ASSERT ((__bss_end <= 0xf00), PS2 firmware leaves less than 256 bytes for the stack)
+
+/DISCARD/
+ *(.comment)
+ *(.riscv.attributes)
+ *(.eh_frame*)
+LOAD build/nes/ps2_start.o
+LOAD build/nes/test_nes.o
+LOAD build/nes/hwnes.o
+LOAD build/nes/print.o
+LOAD build/nes/uart.o
+OUTPUT(build/nes/nes.elf elf32-littleriscv)

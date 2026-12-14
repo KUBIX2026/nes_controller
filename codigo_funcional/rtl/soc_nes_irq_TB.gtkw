@@ -1,0 +1,32 @@
+[timestart] 0
+[size] 1500 800
+@28
+soc_nes_irq_TB.clk
+@28
+soc_nes_irq_TB.rst_n
+@28
+soc_nes_irq_TB.botones[7:0]
+@28
+soc_nes_irq_TB.nes_latch
+@28
+soc_nes_irq_TB.nes_clock
+@28
+soc_nes_irq_TB.nes_data
+@28
+soc_nes_irq_TB.irq
+@28
+soc_nes_irq_TB.mie
+@28
+soc_nes_irq_TB.en_isr
+@28
+soc_nes_irq_TB.lee_nes
+@22
+soc_nes_irq_TB.mem_addr[31:0]
+@28
+soc_nes_irq_TB.TXD
+@820
+soc_nes_irq_TB.caracter[7:0]
+@24
+soc_nes_irq_TB.nirq[31:0]
+@24
+soc_nes_irq_TB.nisr[31:0]

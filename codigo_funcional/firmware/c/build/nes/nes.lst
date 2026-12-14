@@ -1,0 +1,224 @@
+
+build/nes/nes.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00001137          	lui	sp,0x1
+   4:	004001b7          	lui	gp,0x400
+   8:	00000297          	auipc	t0,0x0
+   c:	2c028293          	addi	t0,t0,704 # 2c8 <__bss_end>
+  10:	00000317          	auipc	t1,0x0
+  14:	2b830313          	addi	t1,t1,696 # 2c8 <__bss_end>
+
+00000018 <clear_bss>:
+  18:	0062f863          	bgeu	t0,t1,28 <call_main>
+  1c:	0002a023          	sw	zero,0(t0)
+  20:	00428293          	addi	t0,t0,4
+  24:	ff5ff06f          	j	18 <clear_bss>
+
+00000028 <call_main>:
+  28:	00000097          	auipc	ra,0x0
+  2c:	00c080e7          	jalr	12(ra) # 34 <main>
+
+00000030 <halt>:
+  30:	0000006f          	j	30 <halt>
+
+00000034 <main>:
+  34:	00000537          	lui	a0,0x0
+  38:	fd010113          	addi	sp,sp,-48 # fd0 <__bss_end+0xd08>
+  3c:	24850513          	addi	a0,a0,584 # 248 <getchar+0x30>
+  40:	02112623          	sw	ra,44(sp)
+  44:	02812423          	sw	s0,40(sp)
+  48:	02912223          	sw	s1,36(sp)
+  4c:	01312e23          	sw	s3,28(sp)
+  50:	01412c23          	sw	s4,24(sp)
+  54:	01512a23          	sw	s5,20(sp)
+  58:	01612823          	sw	s6,16(sp)
+  5c:	01712623          	sw	s7,12(sp)
+  60:	01812423          	sw	s8,8(sp)
+  64:	01912223          	sw	s9,4(sp)
+  68:	01a12023          	sw	s10,0(sp)
+  6c:	03212023          	sw	s2,32(sp)
+  70:	00000097          	auipc	ra,0x0
+  74:	148080e7          	jalr	328(ra) # 1b8 <print_string>
+  78:	00000537          	lui	a0,0x0
+  7c:	26850513          	addi	a0,a0,616 # 268 <getchar+0x50>
+  80:	00000097          	auipc	ra,0x0
+  84:	138080e7          	jalr	312(ra) # 1b8 <print_string>
+  88:	00000493          	li	s1,0
+  8c:	00000413          	li	s0,0
+  90:	00000a37          	lui	s4,0x0
+  94:	00000ab7          	lui	s5,0x0
+  98:	00000b37          	lui	s6,0x0
+  9c:	00000bb7          	lui	s7,0x0
+  a0:	00000c37          	lui	s8,0x0
+  a4:	00000cb7          	lui	s9,0x0
+  a8:	00000d37          	lui	s10,0x0
+  ac:	000009b7          	lui	s3,0x0
+  b0:	00000097          	auipc	ra,0x0
+  b4:	0f8080e7          	jalr	248(ra) # 1a8 <hw_nes_buttons>
+  b8:	fff44413          	not	s0,s0
+  bc:	00857433          	and	s0,a0,s0
+  c0:	00050913          	mv	s2,a0
+  c4:	0ff47413          	zext.b	s0,s0
+  c8:	c00027f3          	rdcycle	a5
+  cc:	0a040e63          	beqz	s0,188 <main+0x154>
+  d0:	00ce04b7          	lui	s1,0xce0
+  d4:	e6048493          	addi	s1,s1,-416 # cdfe60 <IO_BASE+0x8dfe60>
+  d8:	009784b3          	add	s1,a5,s1
+  dc:	00147793          	andi	a5,s0,1
+  e0:	00078863          	beqz	a5,f0 <main+0xbc>
+  e4:	28ca0513          	addi	a0,s4,652 # 28c <getchar+0x74>
+  e8:	00000097          	auipc	ra,0x0
+  ec:	0d0080e7          	jalr	208(ra) # 1b8 <print_string>
+  f0:	00247793          	andi	a5,s0,2
+  f4:	00078863          	beqz	a5,104 <main+0xd0>
+  f8:	290a8513          	addi	a0,s5,656 # 290 <getchar+0x78>
+  fc:	00000097          	auipc	ra,0x0
+ 100:	0bc080e7          	jalr	188(ra) # 1b8 <print_string>
+ 104:	00447793          	andi	a5,s0,4
+ 108:	00078863          	beqz	a5,118 <main+0xe4>
+ 10c:	294b0513          	addi	a0,s6,660 # 294 <getchar+0x7c>
+ 110:	00000097          	auipc	ra,0x0
+ 114:	0a8080e7          	jalr	168(ra) # 1b8 <print_string>
+ 118:	00847793          	andi	a5,s0,8
+ 11c:	00078863          	beqz	a5,12c <main+0xf8>
+ 120:	2a0b8513          	addi	a0,s7,672 # 2a0 <getchar+0x88>
+ 124:	00000097          	auipc	ra,0x0
+ 128:	094080e7          	jalr	148(ra) # 1b8 <print_string>
+ 12c:	01047793          	andi	a5,s0,16
+ 130:	00078863          	beqz	a5,140 <main+0x10c>
+ 134:	2a8c0513          	addi	a0,s8,680 # 2a8 <getchar+0x90>
+ 138:	00000097          	auipc	ra,0x0
+ 13c:	080080e7          	jalr	128(ra) # 1b8 <print_string>
+ 140:	02047793          	andi	a5,s0,32
+ 144:	00078863          	beqz	a5,154 <main+0x120>
+ 148:	2b0c8513          	addi	a0,s9,688 # 2b0 <getchar+0x98>
+ 14c:	00000097          	auipc	ra,0x0
+ 150:	06c080e7          	jalr	108(ra) # 1b8 <print_string>
+ 154:	04047793          	andi	a5,s0,64
+ 158:	00078863          	beqz	a5,168 <main+0x134>
+ 15c:	2b8d0513          	addi	a0,s10,696 # 2b8 <getchar+0xa0>
+ 160:	00000097          	auipc	ra,0x0
+ 164:	058080e7          	jalr	88(ra) # 1b8 <print_string>
+ 168:	01841413          	slli	s0,s0,0x18
+ 16c:	41845413          	srai	s0,s0,0x18
+ 170:	00045863          	bgez	s0,180 <main+0x14c>
+ 174:	2c098513          	addi	a0,s3,704 # 2c0 <getchar+0xa8>
+ 178:	00000097          	auipc	ra,0x0
+ 17c:	040080e7          	jalr	64(ra) # 1b8 <print_string>
+ 180:	00090413          	mv	s0,s2
+ 184:	f2dff06f          	j	b0 <main+0x7c>
+ 188:	f4050ae3          	beqz	a0,dc <main+0xa8>
+ 18c:	40978733          	sub	a4,a5,s1
+ 190:	f40746e3          	bltz	a4,dc <main+0xa8>
+ 194:	002934b7          	lui	s1,0x293
+ 198:	2e048493          	addi	s1,s1,736 # 2932e0 <IO_HW_CONFIG_CPUINFO+0x932e0>
+ 19c:	009784b3          	add	s1,a5,s1
+ 1a0:	00050413          	mv	s0,a0
+ 1a4:	f39ff06f          	j	dc <main+0xa8>
+
+000001a8 <hw_nes_buttons>:
+ 1a8:	004907b7          	lui	a5,0x490
+ 1ac:	0107a503          	lw	a0,16(a5) # 490010 <IO_BASE+0x90010>
+ 1b0:	0ff57513          	zext.b	a0,a0
+ 1b4:	00008067          	ret
+
+000001b8 <print_string>:
+ 1b8:	ff010113          	addi	sp,sp,-16
+ 1bc:	00812423          	sw	s0,8(sp)
+ 1c0:	00112623          	sw	ra,12(sp)
+ 1c4:	00050413          	mv	s0,a0
+ 1c8:	00044503          	lbu	a0,0(s0)
+ 1cc:	00051a63          	bnez	a0,1e0 <print_string+0x28>
+ 1d0:	00c12083          	lw	ra,12(sp)
+ 1d4:	00812403          	lw	s0,8(sp)
+ 1d8:	01010113          	addi	sp,sp,16
+ 1dc:	00008067          	ret
+ 1e0:	00000097          	auipc	ra,0x0
+ 1e4:	010080e7          	jalr	16(ra) # 1f0 <putchar>
+ 1e8:	00140413          	addi	s0,s0,1
+ 1ec:	fddff06f          	j	1c8 <print_string+0x10>
+
+000001f0 <putchar>:
+ 1f0:	00a1a423          	sw	a0,8(gp) # 400008 <IO_BASE+0x8>
+ 1f4:	00100293          	li	t0,1
+ 1f8:	0051a823          	sw	t0,16(gp)
+ 1fc:	00000293          	li	t0,0
+ 200:	0051a823          	sw	t0,16(gp)
+ 204:	20000293          	li	t0,512
+ 208:	0101a303          	lw	t1,16(gp)
+ 20c:	00537333          	and	t1,t1,t0
+ 210:	fe031ce3          	bnez	t1,208 <putchar+0x18>
+ 214:	00008067          	ret
+
+00000218 <getchar>:
+ 218:	0101a503          	lw	a0,16(gp)
+ 21c:	10057293          	andi	t0,a0,256
+ 220:	fe028ce3          	beqz	t0,218 <getchar>
+ 224:	0081a503          	lw	a0,8(gp)
+ 228:	0ff57513          	zext.b	a0,a0
+ 22c:	00200293          	li	t0,2
+ 230:	0051a823          	sw	t0,16(gp)
+ 234:	00000293          	li	t0,0
+ 238:	0051a823          	sw	t0,16(gp)
+ 23c:	00a00293          	li	t0,10
+ 240:	fc550ce3          	beq	a0,t0,218 <getchar>
+ 244:	00008067          	ret
+ 248:	0a0d                	.insn	2, 0x0a0d
+ 24a:	454e                	.insn	2, 0x454e
+ 24c:	70203a53          	.insn	4, 0x70203a53
+ 250:	7572                	.insn	2, 0x7572
+ 252:	6265                	.insn	2, 0x6265
+ 254:	2061                	.insn	2, 0x2061
+ 256:	6564                	.insn	2, 0x6564
+ 258:	7020                	.insn	2, 0x7020
+ 25a:	6c75                	.insn	2, 0x6c75
+ 25c:	69636173          	.insn	4, 0x69636173
+ 260:	73656e6f          	jal	t3,56996 <IO_HW_CONFIG_RAM+0x54996>
+ 264:	0a0d                	.insn	2, 0x0a0d
+ 266:	0000                	.insn	2, 0x
+ 268:	7250                	.insn	2, 0x7250
+ 26a:	7365                	.insn	2, 0x7365
+ 26c:	6f69                	.insn	2, 0x6f69
+ 26e:	656e                	.insn	2, 0x656e
+ 270:	7520                	.insn	2, 0x7520
+ 272:	206e                	.insn	2, 0x206e
+ 274:	6f62                	.insn	2, 0x6f62
+ 276:	6f74                	.insn	2, 0x6f74
+ 278:	206e                	.insn	2, 0x206e
+ 27a:	6564                	.insn	2, 0x6564
+ 27c:	206c                	.insn	2, 0x206c
+ 27e:	746e6f63          	bltu	t3,t1,9dc <__bss_end+0x714>
+ 282:	6f72                	.insn	2, 0x6f72
+ 284:	2e6c                	.insn	2, 0x2e6c
+ 286:	0a0d                	.insn	2, 0x0a0d
+ 288:	0000                	.insn	2, 0x
+ 28a:	0000                	.insn	2, 0x
+ 28c:	0d41                	.insn	2, 0x0d41
+ 28e:	000a                	.insn	2, 0x000a
+ 290:	0d42                	.insn	2, 0x0d42
+ 292:	000a                	.insn	2, 0x000a
+ 294:	656c6553          	.insn	4, 0x656c6553
+ 298:	0a0d7463          	bgeu	s10,zero,340 <__bss_end+0x78>
+ 29c:	0000                	.insn	2, 0x
+ 29e:	0000                	.insn	2, 0x
+ 2a0:	72617453          	.insn	4, 0x72617453
+ 2a4:	0d74                	.insn	2, 0x0d74
+ 2a6:	000a                	.insn	2, 0x000a
+ 2a8:	7055                	.insn	2, 0x7055
+ 2aa:	0a0d                	.insn	2, 0x0a0d
+ 2ac:	0000                	.insn	2, 0x
+ 2ae:	0000                	.insn	2, 0x
+ 2b0:	6f44                	.insn	2, 0x6f44
+ 2b2:	0a0d6e77          	.insn	4, 0x0a0d6e77
+ 2b6:	0000                	.insn	2, 0x
+ 2b8:	654c                	.insn	2, 0x654c
+ 2ba:	7466                	.insn	2, 0x7466
+ 2bc:	0a0d                	.insn	2, 0x0a0d
+ 2be:	0000                	.insn	2, 0x
+ 2c0:	6952                	.insn	2, 0x6952
+ 2c2:	0d746867          	.insn	4, 0x0d746867
+ 2c6:	000a                	.insn	2, 0x000a

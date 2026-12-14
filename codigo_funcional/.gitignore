@@ -1,0 +1,8 @@
+# Archivos generados
+/rtl/build/
+/rtl/cores/*/impl/
+1-trimmed.no_pg.lib
+*.vcd
+*.fst
+*.vvp
+.DS_Store
