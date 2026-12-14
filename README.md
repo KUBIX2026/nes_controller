@@ -97,6 +97,10 @@ Al interior del bloque principal,
 | Izquierda | 6 | `0x40` |
 | Derecha | 7 | `0x80` |
 
+## Diagrama de Camino de Dato (Datapath)
+![Diagrama de datapath](<img/datapath_nes_v2.svg>)
+
+
 ## 8. Verificación
 
 ### 8.1 Simulación
