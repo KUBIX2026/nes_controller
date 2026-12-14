@@ -98,7 +98,7 @@ Al interior del bloque principal,
 | Derecha | 7 | `0x80` |
 
 ## Diagrama de Camino de Dato (Datapath)
-![Diagrama de datapath](<img/datapath_nes_v2.svg>)
+![Diagrama de datapath](<img/datapath_nes_v2.png>)
 
 
 ## 8. Verificación
@@ -130,9 +130,6 @@ make prog
 ```
 
 
-### 8.3 Verificación con analizador lógico
-
-Se conectó un analizador lógico de 8 canales entre una consola NES real y su control, para comparar las señales con las del diseño. Los detalles y las dificultades por la diferencia de voltajes están en [`verificación_protocolo_comunicacion.md`](<docs/testbench_1/verificación_protocolo_comunicacion.md>).
 
 ## 9. Documentación adicional
 
