@@ -100,6 +100,9 @@ Al interior del bloque principal,
 ## Diagrama de Camino de Dato (Datapath)
 ![Diagrama de datapath](<img/datapath_nes_v2.png>)
 
+## Testbench
+![Resultado del testbench](img/tb.png)
+
 
 ## 8. Verificación
 
@@ -114,6 +117,8 @@ make wave
 ```
 
 ![Resultado del testbench](img/resultado1_testbench.png)
+
+
 
 En la captura se ven los pulsos de LATCH, los 7 pulsos de CLOCK y el byte `10000010` (Derecha y B) en `buttons`. Más detalles en [`info.md`](docs/testbench_1/info.md).
 
@@ -145,4 +150,3 @@ make prog
 ## Autores
 
 - Juana Valentina Saavedra
-- Manuel Alejandro Velasco Marinez
